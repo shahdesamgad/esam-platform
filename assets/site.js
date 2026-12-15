@@ -349,43 +349,4 @@
       });
     });
   }
-  /* ================= intro overlay: once per session ================= */
-  var intro = document.getElementById('intro');
-  if (intro) {
-    var introVideo = document.getElementById('introV');
-    var introSkip = document.getElementById('introSkip');
-    var INTRO_KEY = 'esam_intro_seen';
-    var introDone = false;
-    var introSeen = false;
-    try { introSeen = sessionStorage.getItem(INTRO_KEY) === '1'; } catch (err) {}
-    function introFinish() {
-      if (introDone) return;
-      introDone = true;
-      try { sessionStorage.setItem(INTRO_KEY, '1'); } catch (err) {}
-      intro.classList.add('out');
-      setTimeout(function () {
-        if (intro.parentNode) intro.parentNode.removeChild(intro);
-        document.body.classList.remove('intro-on');
-      }, 500);
-    }
-    if (introSeen) {
-      intro.parentNode.removeChild(intro);
-    } else {
-      document.body.classList.add('intro-on');
-      introVideo.addEventListener('ended', introFinish);
-      introVideo.addEventListener('error', introFinish);
-      introVideo.addEventListener('stalled', function () {});
-      if (introSkip) introSkip.addEventListener('click', introFinish);
-      var introPlay = introVideo.play();
-      if (introPlay && introPlay.catch) {
-        introPlay.catch(function () { introFinish(); });
-      }
-      /* if the video never starts (blocked, no data), still land on the site */
-      setTimeout(function () {
-        if (introVideo.paused && introVideo.currentTime === 0) introFinish();
-      }, 6000);
-      /* hard stop in case 'ended' never fires */
-      setTimeout(introFinish, 45000);
-    }
-  }
 })();
