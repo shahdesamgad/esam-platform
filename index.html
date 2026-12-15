@@ -449,6 +449,18 @@
   .fld .box.err{border-color:var(--orange);box-shadow:0 0 0 3px rgba(239,150,54,.16)}
   .fld .errhint{display:none}
   .fld .box.err + .errhint{display:block}
+
+  /* intro overlay: plays once per session in front of the home screen */
+  .intro{position:fixed;inset:0;z-index:9999;background:var(--cream);
+    opacity:1;transition:opacity .45s ease}
+  .intro.out{opacity:0;pointer-events:none}
+  .intro .intro-v{position:absolute;inset:0;margin:auto;max-width:100%;max-height:100%;
+    width:auto;height:auto;object-fit:contain;display:block}
+  .intro .intro-skip{position:absolute;bottom:calc(18px + env(safe-area-inset-bottom,0px));left:50%;
+    transform:translateX(-50%);border:0;background:transparent;color:#6B6B5E;font-family:inherit;
+    font-size:12.5px;font-weight:800;letter-spacing:.2px;padding:10px 16px;opacity:.85;cursor:pointer}
+  .intro .intro-skip:active{opacity:1}
+  body.intro-on{overflow:hidden}
 </style>
 <style id="barflip">
   .htb{background:#F2EBD7;box-shadow:0 1px 0 rgba(43,42,34,.12)}
@@ -462,6 +474,11 @@
   .htb .end .dot svg,.htb .end .spark svg{stroke:#3A5420;fill:none}
 </style>
 <meta name="theme-color" content="#22350F"><link rel="stylesheet" href="assets/fonts.css"><link rel="icon" type="image/svg+xml" href="assets/favicon.svg"></head><body>
+<div class="intro" id="intro" role="dialog" aria-label="البداية">
+  <video class="intro-v" id="introV" src="assets/opening.mp4" muted playsinline preload="auto"></video>
+  <button class="intro-skip" id="introSkip" type="button">تخطي</button>
+</div>
+
 
 <section class="hero">
   <div class="htb">
