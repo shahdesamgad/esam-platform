@@ -322,6 +322,7 @@
 
   /* ---------- production shell ---------- */
   html{background:#22350F;-webkit-text-size-adjust:100%}
+  body{font-family:'Noto Kufi Arabic',system-ui,-apple-system,sans-serif}
   body{max-width:430px;margin:0 auto;background:var(--cream);min-height:100vh;
     box-shadow:0 0 0 1px rgba(0,0,0,.06);padding-bottom:96px}
   .tabbar,.fixedbtm{inset-inline:auto;left:50%;transform:translateX(-50%);
@@ -337,7 +338,19 @@
   .fld .box.err{border-color:var(--orange);box-shadow:0 0 0 3px rgba(239,150,54,.16)}
   .fld .errhint{display:none}
   .fld .box.err + .errhint{display:block}
-</style><meta name="theme-color" content="#22350F"><link rel="icon" type="image/svg+xml" href="assets/favicon.svg"></head><body>
+</style>
+<style id="barflip">
+  .htb{background:#F2EBD7;box-shadow:0 1px 0 rgba(43,42,34,.12)}
+  .htb .wm .mk{background:rgba(58,84,32,.10)}
+  .htb .wm .mk svg{stroke:#3A5420;fill:none}
+  .htb .wm .bx{border-color:rgba(58,84,32,.34);background:transparent}
+  .htb .wm .tx{color:#3A5420}
+  .htb .end .ico{stroke:#3A5420}
+  .htb .end .ico circle,.htb .end .ico path,.htb .end .ico rect{stroke:#3A5420}
+  .htb .end .dot,.htb .end .spark{background:rgba(58,84,32,.10)}
+  .htb .end .dot svg,.htb .end .spark svg{stroke:#3A5420;fill:none}
+</style>
+<meta name="theme-color" content="#22350F"><link rel="stylesheet" href="assets/fonts.css"><link rel="icon" type="image/svg+xml" href="assets/favicon.svg"></head><body>
 <div class="shero">
   <div class="htb"><a class="bk" href="signup.html"><svg class="ico" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><div class="wm"><span class="mk"><svg viewBox="0 0 24 24" fill="none" stroke="#FBF3DE" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4l1.9 4.6L18.5 10.5l-4.6 1.9L12 17l-1.9-4.6L5.5 10.5l4.6-1.9z"/></svg></span><span class="bx"><span class="tx">منصة الشهد</span></span></div><div class="end"><svg class="ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20c1.4-3.8 4.2-5.6 7.5-5.6S18.1 16.2 19.5 20"/></svg></div></div>
   <div class="step">
@@ -353,7 +366,7 @@
   <div class="fields">
     <label class="fld">
       <span class="cap">اسمك</span>
-      <span class="box on"><svg class="ico" viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="2.4"/><path d="M11 18.4h2"/></svg><span class="val ph">اكتب اسمك</span></span>
+      <span class="box on"><svg class="ico" viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="2.4"/><path d="M11 18.4h2"/></svg><input class="val" type="text" name="name" autocomplete="name" placeholder="اكتب اسمك" aria-label="اسمك"></span>
     </label>
   </div>
 
@@ -365,7 +378,7 @@
     </div>
   </div>
 
-  <div class="go"><a href="index.html">إنشاء الحساب <svg class="ico" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a></div>
+  <div class="go"><a id="create" href="index.html">إنشاء الحساب <svg class="ico" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a></div>
   <div class="alt">تقدر تغيّر الصف بعدين من <a href="result.html">تقدّمي</a></div>
 </section>
 

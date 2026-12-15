@@ -94,8 +94,10 @@
   .pbar i{display:block;height:100%;background:var(--olive);border-radius:99px}
 
   /* ---- teacher ---- */
-  .tch{display:flex;align-items:center;gap:2px;margin-top:-4px}
-  .tch .tp{width:168px;height:192px;flex:none;display:block}
+  .tch{display:flex;align-items:flex-start;gap:14px;margin-top:6px;background:var(--cream2);
+    border:1px solid rgba(58,84,32,.10);border-radius:22px;padding:14px 14px 15px}
+  .tch .tp{width:118px;height:auto;flex:none;display:block;border-radius:16px;
+    box-shadow:0 10px 22px rgba(43,42,34,.16)}
   .tch .tx{flex:1;min-width:0}
   .tch b{display:block;font-size:15px;font-weight:900;line-height:1.5}
   .tch p{margin:2px 0 0;font-size:13px;color:var(--grey);line-height:1.7}
@@ -278,30 +280,28 @@
 
   /* ---- courses list: his card anatomy, expanded ---- */
   .clist{padding:16px 16px 0;display:flex;flex-direction:column;gap:14px}
-  .ccv{display:block;border-radius:22px;background:#FBF6E8;padding:9px;
-    box-shadow:0 14px 30px rgba(43,42,34,.13)}
-  .ccv .pn{position:relative;display:block;height:150px;border-radius:16px;overflow:hidden;
-    background:linear-gradient(155deg,#4A6A2C,#33501C)}
-  .ccv .pn .ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
-    object-position:50% 50%;z-index:0}
-  .ccv .pn .veil{position:absolute;inset:0;z-index:1;
-    background:linear-gradient(90deg,rgba(30,47,14,.97) 0%,rgba(30,47,14,.96) 44%,
-      rgba(30,47,14,.88) 54%,rgba(30,47,14,.40) 61%,rgba(30,47,14,0) 69%)}
-  .ccv .cat,.ccv .ttl,.ccv .plus,.ccv .gl{z-index:2}
-  .ccv .cat{position:absolute;top:12px;right:146px;display:inline-flex;align-items:center;
-    height:21px;padding:0 9px;border-radius:99px;background:rgba(251,243,222,.17);
+  .ccv{display:block;border-radius:22px;background:#FBF6E8;overflow:hidden;
+    box-shadow:0 16px 34px rgba(43,42,34,.17)}
+  .ccv .bnr{position:relative;display:block;height:190px;overflow:hidden;background:#16240F}
+  .ccv .bnr .ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+    object-position:0% 50%;z-index:0}
+  .ccv .bnr .prop{position:absolute;right:-16px;bottom:-12px;width:116px;height:116px;z-index:1;
+    fill:none;stroke:#FBF3DE;stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round;opacity:.32}
+  .ccv .bnr .prop .acc{stroke:var(--orange);opacity:.85}
+  .ccv .cat{position:absolute;top:11px;right:14px;z-index:2;display:inline-flex;align-items:center;
+    height:22px;padding:0 10px;border-radius:99px;background:rgba(251,243,222,.16);
     color:#EDF3DE;font-size:10.5px;font-weight:800;letter-spacing:.2px;white-space:nowrap}
-  .ccv .ttl{position:absolute;top:44px;right:146px;width:178px;display:block;text-align:right;
-    font-size:22px;font-weight:900;line-height:1.32;color:#FBF3DE}
-  .ccv .plus{position:absolute;bottom:12px;left:12px;right:auto;width:36px;height:36px;border-radius:50%;
-    background:var(--orange);display:grid;place-items:center;box-shadow:0 8px 16px rgba(239,150,54,.34)}
-  .ccv .plus svg{width:16px;height:16px}
-  .ccv .gl{position:absolute;right:14px;bottom:10px;width:96px;height:96px;
-    border-radius:50%;background:rgba(251,243,222,.09);display:grid;place-items:center}
-  .ccv .glg{width:46px;height:46px;fill:none;stroke:#F2EBD7;stroke-width:1.6;
-    stroke-linecap:round;stroke-linejoin:round;opacity:1}
-  .ccv .nm{display:block;margin:11px 5px 0;font-size:17px;font-weight:900;line-height:1.4}
-  .ccv .ds{display:block;margin:4px 5px 6px;font-size:12.5px;color:var(--grey);line-height:1.62}
+  .ccv .ttl{position:absolute;top:38px;right:14px;width:196px;z-index:2;display:block;text-align:right;
+    font-size:19px;font-weight:900;line-height:1.28;color:#FBF3DE;
+    text-shadow:0 2px 14px rgba(8,14,8,.6)}
+  .ccv .body{display:block;padding:13px 16px 15px}
+  .ccv .nm{display:block;font-size:19.5px;font-weight:900;line-height:1.35}
+  .ccv .ds{display:block;margin:5px 0 12px;font-size:12.5px;color:var(--grey);line-height:1.62}
+  .ccv .acts{display:flex;gap:9px}
+  .ccv .acts a{flex:1;height:44px;border-radius:14px;display:grid;place-items:center;
+    font-size:13.5px;font-weight:900;text-decoration:none}
+  .ccv .acts .p{background:var(--orange);color:#2A1B08;box-shadow:0 8px 18px rgba(239,150,54,.28)}
+  .ccv .acts .s{border:1.6px solid rgba(58,84,32,.30);color:#3A5420}
   .frow{display:flex;gap:8px;padding:14px 16px 0;overflow:hidden}
   .fpill{flex:none;height:36px;padding:0 15px;border-radius:99px;border:1.5px solid var(--line);
     display:grid;place-items:center;font-size:13px;font-weight:800;color:var(--grey)}
@@ -372,6 +372,7 @@
 
   /* ---------- production shell ---------- */
   html{background:#22350F;-webkit-text-size-adjust:100%}
+  body{font-family:'Noto Kufi Arabic',system-ui,-apple-system,sans-serif}
   body{max-width:430px;margin:0 auto;background:var(--cream);min-height:100vh;
     box-shadow:0 0 0 1px rgba(0,0,0,.06);padding-bottom:96px}
   .tabbar,.fixedbtm{inset-inline:auto;left:50%;transform:translateX(-50%);
@@ -387,4 +388,16 @@
   .fld .box.err{border-color:var(--orange);box-shadow:0 0 0 3px rgba(239,150,54,.16)}
   .fld .errhint{display:none}
   .fld .box.err + .errhint{display:block}
-</style><meta name="theme-color" content="#22350F"><link rel="icon" type="image/svg+xml" href="assets/favicon.svg"></head><body><section class="shero"><div class="htb"><a class="bk" href="lesson.html"><svg class="ico" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><div class="wm"><span class="mk"><svg viewBox="0 0 24 24"><path d="M12 4l1.9 4.6L18.5 10.5l-4.6 1.9L12 17l-1.9-4.6L5.5 10.5l4.6-1.9z"/></svg></span><span class="bx"><span class="tx">منصة الشهد</span></span></div><div class="end"><svg class="ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20c1.4-3.8 4.2-5.6 7.5-5.6S18.1 16.2 19.5 20"/></svg></div></div><div class="sin"><div class="kick">اختبار التناسب</div><h1>سؤال <span class="num">4</span> من <span class="num">10</span></h1><div class="segs"><i class="done"></i><i class="done"></i><i class="done"></i><i class="cur"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></div></div></section><div class="qcard"><div class="q">لو <span class="num">6</span> عمال خلصوا شغل في <span class="num">12</span> يوم، نفس الشغل يتعمل في <span class="num">8</span> أيام بمين؟</div><div class="eq">6 × 12 = 8 × س</div></div><div class="opts"><div class="opt sel"><span class="l">أ</span><span class="v"><span class="num">9</span> عمال</span></div><div class="opt"><span class="l">ب</span><span class="v"><span class="num">8</span> عمال</span></div><div class="opt"><span class="l">ج</span><span class="v"><span class="num">12</span> عامل</span></div><div class="opt"><span class="l">د</span><span class="v"><span class="num">16</span> عامل</span></div></div><a class="skip" href="exam.html">تخطي السؤال</a><div class="xact"><a class="btn full" href="exam.html">التالي <svg class="ico" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a></div><footer class="ft"><div class="ct"><a class="ci" href="https://wa.me/966567146937"><svg class="ico" viewBox="0 0 24 24"><path d="M3.5 20.5l1.3-3.8A8.6 8.6 0 1 1 8 20.1z"/><path d="M8.6 8.9c.3-.6.6-.6.9-.6h.6l.9 2-.7.7c.5 1 1.4 1.9 2.4 2.4l.7-.7 2 .9v.6c0 .3 0 .6-.6.9-.6.3-1.5.4-2.4.1a8 8 0 0 1-4.3-4.3c-.3-.9-.2-1.8.1-2.4z"/></svg><span class="tx" dir="ltr">+966 56 714 6937</span></a><a class="ci" href="https://www.facebook.com/share/1ZXzfbTaTt/?mibextid=wwXIfr"><svg class="ico" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="5"/><path d="M12.2 17.6V10.7a1.7 1.7 0 0 1 1.7-1.7h1.1"/><path d="M10.2 12.4h4.4"/></svg><span class="tx">فيسبوك</span></a></div><div class="cp">منصة الشهد التعليمية · كل الحقوق محفوظة</div></footer><nav class="tabbar"><a class="" href="index.html"><svg class="ico" viewBox="0 0 24 24"><path d="M4 10.5L12 4l8 6.5V20H4z"/></svg><span>الرئيسية</span></a><a class="" href="courses.html"><svg class="ico" viewBox="0 0 24 24"><rect x="4" y="5" width="6" height="15" rx="1"/><rect x="14" y="5" width="6" height="15" rx="1"/></svg><span>المكتبة</span></a><a class="on" href="exam.html"><svg class="ico" viewBox="0 0 24 24"><rect x="4.5" y="4" width="15" height="16" rx="2"/><path d="M8.5 9.5h7M8.5 14h4"/></svg><span>الاختبارات</span></a><a class="" href="result.html"><svg class="ico" viewBox="0 0 24 24"><path d="M5 18V9M12 18V5M19 18v-6"/></svg><span>تقدّمي</span></a></nav><script src="assets/site.js" defer></script></body></html>
+</style>
+<style id="barflip">
+  .htb{background:#F2EBD7;box-shadow:0 1px 0 rgba(43,42,34,.12)}
+  .htb .wm .mk{background:rgba(58,84,32,.10)}
+  .htb .wm .mk svg{stroke:#3A5420;fill:none}
+  .htb .wm .bx{border-color:rgba(58,84,32,.34);background:transparent}
+  .htb .wm .tx{color:#3A5420}
+  .htb .end .ico{stroke:#3A5420}
+  .htb .end .ico circle,.htb .end .ico path,.htb .end .ico rect{stroke:#3A5420}
+  .htb .end .dot,.htb .end .spark{background:rgba(58,84,32,.10)}
+  .htb .end .dot svg,.htb .end .spark svg{stroke:#3A5420;fill:none}
+</style>
+<meta name="theme-color" content="#22350F"><link rel="stylesheet" href="assets/fonts.css"><link rel="icon" type="image/svg+xml" href="assets/favicon.svg"></head><body><section class="shero"><div class="htb"><a class="bk" href="lesson.html"><svg class="ico" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><div class="wm"><span class="mk"><svg viewBox="0 0 24 24"><path d="M12 4l1.9 4.6L18.5 10.5l-4.6 1.9L12 17l-1.9-4.6L5.5 10.5l4.6-1.9z"/></svg></span><span class="bx"><span class="tx">منصة الشهد</span></span></div><div class="end"><svg class="ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20c1.4-3.8 4.2-5.6 7.5-5.6S18.1 16.2 19.5 20"/></svg></div></div><div class="sin"><div class="kick">اختبار التناسب</div><h1>سؤال <span class="num">4</span> من <span class="num">10</span></h1><div class="segs"><i class="done"></i><i class="done"></i><i class="done"></i><i class="cur"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></div></div></section><div class="qcard"><div class="q">لو <span class="num">6</span> عمال خلصوا شغل في <span class="num">12</span> يوم، نفس الشغل يتعمل في <span class="num">8</span> أيام بمين؟</div><div class="eq">6 × 12 = 8 × س</div></div><div class="opts"><div class="opt sel"><span class="l">أ</span><span class="v"><span class="num">9</span> عمال</span></div><div class="opt"><span class="l">ب</span><span class="v"><span class="num">8</span> عمال</span></div><div class="opt"><span class="l">ج</span><span class="v"><span class="num">12</span> عامل</span></div><div class="opt"><span class="l">د</span><span class="v"><span class="num">16</span> عامل</span></div></div><a class="skip" href="exam.html">تخطي السؤال</a><div class="xact"><a class="btn full" href="exam.html">التالي <svg class="ico" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a></div><footer class="ft"><div class="ct"><a class="ci" href="https://wa.me/966567146937"><svg class="ico" viewBox="0 0 24 24"><path d="M3.5 20.5l1.3-3.8A8.6 8.6 0 1 1 8 20.1z"/><path d="M8.6 8.9c.3-.6.6-.6.9-.6h.6l.9 2-.7.7c.5 1 1.4 1.9 2.4 2.4l.7-.7 2 .9v.6c0 .3 0 .6-.6.9-.6.3-1.5.4-2.4.1a8 8 0 0 1-4.3-4.3c-.3-.9-.2-1.8.1-2.4z"/></svg><span class="tx" dir="ltr">+966 56 714 6937</span></a><a class="ci" href="https://www.facebook.com/share/1ZXzfbTaTt/?mibextid=wwXIfr"><svg class="ico" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="5"/><path d="M12.2 17.6V10.7a1.7 1.7 0 0 1 1.7-1.7h1.1"/><path d="M10.2 12.4h4.4"/></svg><span class="tx">فيسبوك</span></a></div><div class="cp">منصة الشهد التعليمية · كل الحقوق محفوظة</div></footer><nav class="tabbar"><a class="" href="index.html"><svg class="ico" viewBox="0 0 24 24"><path d="M4 10.5L12 4l8 6.5V20H4z"/></svg><span>الرئيسية</span></a><a class="" href="courses.html"><svg class="ico" viewBox="0 0 24 24"><rect x="4" y="5" width="6" height="15" rx="1"/><rect x="14" y="5" width="6" height="15" rx="1"/></svg><span>المكتبة</span></a><a class="on" href="exam.html"><svg class="ico" viewBox="0 0 24 24"><rect x="4.5" y="4" width="15" height="16" rx="2"/><path d="M8.5 9.5h7M8.5 14h4"/></svg><span>الاختبارات</span></a><a class="" href="result.html"><svg class="ico" viewBox="0 0 24 24"><path d="M5 18V9M12 18V5M19 18v-6"/></svg><span>تقدّمي</span></a></nav><script src="assets/site.js" defer></script></body></html>

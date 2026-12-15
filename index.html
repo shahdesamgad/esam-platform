@@ -97,8 +97,10 @@
   .pbar i{display:block;height:100%;background:var(--olive);border-radius:99px}
 
   /* ---- teacher ---- */
-  .tch{display:flex;align-items:center;gap:2px;margin-top:-4px}
-  .tch .tp{width:168px;height:192px;flex:none;display:block}
+  .tch{display:flex;align-items:flex-start;gap:14px;margin-top:6px;background:var(--cream2);
+    border:1px solid rgba(58,84,32,.10);border-radius:22px;padding:14px 14px 15px}
+  .tch .tp{width:118px;height:auto;flex:none;display:block;border-radius:16px;
+    box-shadow:0 10px 22px rgba(43,42,34,.16)}
   .tch .tx{flex:1;min-width:0}
   .tch b{display:block;font-size:15px;font-weight:900;line-height:1.5}
   .tch p{margin:2px 0 0;font-size:13px;color:var(--grey);line-height:1.7}
@@ -431,6 +433,7 @@
 
   /* ---------- production shell ---------- */
   html{background:#22350F;-webkit-text-size-adjust:100%}
+  body{font-family:'Noto Kufi Arabic',system-ui,-apple-system,sans-serif}
   body{max-width:430px;margin:0 auto;background:var(--cream);min-height:100vh;
     box-shadow:0 0 0 1px rgba(0,0,0,.06);padding-bottom:96px}
   .tabbar,.fixedbtm{inset-inline:auto;left:50%;transform:translateX(-50%);
@@ -446,7 +449,19 @@
   .fld .box.err{border-color:var(--orange);box-shadow:0 0 0 3px rgba(239,150,54,.16)}
   .fld .errhint{display:none}
   .fld .box.err + .errhint{display:block}
-</style><meta name="theme-color" content="#22350F"><link rel="icon" type="image/svg+xml" href="assets/favicon.svg"></head><body>
+</style>
+<style id="barflip">
+  .htb{background:#F2EBD7;box-shadow:0 1px 0 rgba(43,42,34,.12)}
+  .htb .wm .mk{background:rgba(58,84,32,.10)}
+  .htb .wm .mk svg{stroke:#3A5420;fill:none}
+  .htb .wm .bx{border-color:rgba(58,84,32,.34);background:transparent}
+  .htb .wm .tx{color:#3A5420}
+  .htb .end .ico{stroke:#3A5420}
+  .htb .end .ico circle,.htb .end .ico path,.htb .end .ico rect{stroke:#3A5420}
+  .htb .end .dot,.htb .end .spark{background:rgba(58,84,32,.10)}
+  .htb .end .dot svg,.htb .end .spark svg{stroke:#3A5420;fill:none}
+</style>
+<meta name="theme-color" content="#22350F"><link rel="stylesheet" href="assets/fonts.css"><link rel="icon" type="image/svg+xml" href="assets/favicon.svg"></head><body>
 
 <section class="hero">
   <div class="htb">
@@ -490,11 +505,11 @@
 <section class="sec">
   <div class="sec-h"><h2>مين بيشرح</h2></div>
   <div class="tch">
-    <img class="tp" alt="" src="assets/teacher-soft.png">
+    <img class="tp" alt="" src="assets/desk-full.jpg">
     <span class="tx">
       <b>أستاذ عصام جاد</b>
-      <p>مدرس رياضيات وقدرات وموهبة</p>
-      <span class="lk">اعرف أكتر <svg class="ico" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span>
+      <p>معلم محترف أول رياضيات معتمد من البورد البريطاني واتحاد المعلمين العرب مدرب معتمد في الأكاديمية</p>
+      <a class="lk" href="about.html">اعرف أكتر <svg class="ico" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a>
     </span>
   </div>
 </section>
