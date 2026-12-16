@@ -329,6 +329,7 @@
       }).then(function (res) {
         suBusy2 = false;
         if (res.ok) {
+          try { localStorage.setItem('esam_student', JSON.stringify({ grade: suGrade, name: nm })); } catch (err) {}
           try { sessionStorage.removeItem(SU_STAGE_KEY); } catch (err) {}
           window.location.href = done;
           return;
