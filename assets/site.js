@@ -158,7 +158,6 @@
   }
 
   /* ================= signup: step 1 stages, step 2 writes ================= */
-  var SU_WA = '966567146937';
   var SU_URL = 'https://kzuazeqnymafyphcdwnx.supabase.co';
   var SU_KEY = 'sb_publishable_RUAuQ3l5XVDOj0A6V8iO0w_ScvnsVJ5';
   var SU_STAGE_KEY = 'esam_signup_stage';
@@ -173,13 +172,6 @@
       var c = d.charCodeAt(0);
       return String(c >= 0x06F0 ? c - 0x06F0 : c - 0x0660);
     }).replace(/\D/g, '');
-  }
-  function suOpenWhatsApp(url) {
-    var w = window.open(url, '_blank');
-    if (w) { try { w.opener = null; } catch (err) {} return; }
-    var a = document.createElement('a');
-    a.href = url; a.target = '_blank'; a.rel = 'noopener';
-    document.body.appendChild(a); a.click(); a.remove();
   }
   function suHex(bytes) {
     return Array.prototype.map.call(new Uint8Array(bytes), function (b) {
@@ -293,8 +285,16 @@
     });
     var suNameBox = suName ? suName.closest('.box') : null;
     var suBusy2 = false;
+    var suErr = document.getElementById('saveErr');
+    function suShowSaveError() {
+      if (suErr) { suErr.classList.add('on'); }
+      if (suCreate) { suCreate.setAttribute('aria-disabled', 'false'); }
+    }
+    function suClearSaveError() {
+      if (suErr) { suErr.classList.remove('on'); }
+    }
     if (suName) {
-      suName.addEventListener('input', function () { suMark(suNameBox, false); });
+      suName.addEventListener('input', function () { suMark(suNameBox, false); suClearSaveError(); });
     }
     suCreate.addEventListener('click', function (e) {
       e.preventDefault();
@@ -341,11 +341,7 @@
         throw new Error('save failed: ' + res.status);
       }).catch(function () {
         suBusy2 = false;
-        var msg = 'تسجيل جديد في منصة الشهد\nرقم الموبايل: ' + stage.phone + '\nالاسم: ' + nm;
-        if (suGrade) msg += '\nالصف: ' + suGrade;
-        suOpenWhatsApp('https://wa.me/' + SU_WA + '?text=' + encodeURIComponent(msg));
-        try { sessionStorage.removeItem(SU_STAGE_KEY); } catch (err) {}
-        window.location.href = done;
+        suShowSaveError();
       });
     });
   }
