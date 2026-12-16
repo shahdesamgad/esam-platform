@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<script>window.__SV='37';(function(){try{var ok=function(t){var v=(t||'').trim();if(v&&v!==window.__SV){var u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.toString());}};if(window.fetch){fetch('version.json?cb='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(ok).catch(function(){});}}catch(e){}})();</script>
 <title>منصة الشهد التعليمية</title>
 <style>
 @font-face{font-family:'Cairo';font-style:normal;font-weight:200 1000;font-display:swap;src:url(fonts/cairo-ar.woff2) format('woff2')}
@@ -93,7 +94,8 @@
   /* home hero: one full-bleed dark photograph, copy over the dark upper part, cream curve at the foot */
   body.home .htb{position:relative;z-index:6}
   body.home .hero{position:relative;overflow:hidden;border-radius:0;padding:0;min-height:0;background:#0b0f0d;
-    height:calc(var(--vh,100svh) - var(--tabh,70px) - var(--hdh,62px) + var(--heroExtra,0px))}
+    height:calc(var(--vh,100svh) - var(--tabh,70px) - var(--hdh,62px) + var(--heroExtra,0px));
+    --peekH:44px}
   body.home .hero .ph{position:absolute;top:0;right:0;bottom:0;left:0;display:block;width:100%;height:100%;
     max-width:none;margin:0;object-fit:cover;object-position:50% 50%;z-index:0}
   body.home .hero .scrim{position:absolute;top:0;right:0;bottom:0;left:0;z-index:1;background:transparent}
@@ -122,7 +124,7 @@ s();addEventListener('resize',s,{passive:true});addEventListener('orientationcha
 addEventListener('load',s);document.addEventListener('DOMContentLoaded',s);
 if(window.visualViewport){visualViewport.addEventListener('resize',s);visualViewport.addEventListener('scroll',s);}})();
 </script>
-<meta name="theme-color" content="#22350F"><link rel="icon" type="image/svg+xml" href="assets/favicon.svg"><style id="hdr14">
+<meta name="theme-color" content="#22350F"><link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=37"><style id="hdr14">
   /* header: cream 62px bar, the wordmark in a rounded outlined pill on the right, icons on the left */
   body.home .htb{height:62px;background:#F2EBD7;display:flex;align-items:center;justify-content:space-between;
     padding:0 13px;box-shadow:none;border-bottom:0}
@@ -259,7 +261,22 @@ body{
 .tabs a.bump svg{animation:bump .5s ease}
 @keyframes bump{0%{transform:translateY(0) scale(1)}40%{transform:translateY(-5px) scale(1.14)}100%{transform:translateY(0) scale(1)}}
 </style>
-<noscript><style>.rv{opacity:1 !important;transform:none !important}.sq path{stroke-dashoffset:0 !important}</style></noscript></head><body class="home">
+<noscript><style>.rv{opacity:1 !important;transform:none !important}.sq path{stroke-dashoffset:0 !important}</style></noscript><style id="v37">
+/* footer contact links read as links, and the profile mark in the header */
+.ft .row,.ft .ct{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap}
+.ft a.ci{display:inline-flex;align-items:center;gap:9px;font-size:15.5px;font-weight:900;color:#3A5420;
+  text-decoration:none;padding:9px 15px;border-radius:14px;background:rgba(76,108,42,.09);
+  border:1.5px solid rgba(76,108,42,.22);-webkit-tap-highlight-color:transparent}
+.ft a.ci svg{width:20px;height:20px;stroke:#3A5420;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.ft a.ci span{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px;
+  text-decoration-color:rgba(58,84,32,.42)}
+.ft a.ci:active{background:rgba(76,108,42,.18)}
+a.pf{width:23px;height:23px;border-radius:50%;display:grid;place-items:center;text-decoration:none;
+  -webkit-tap-highlight-color:transparent;flex:none}
+a.pf.on{background:#EF9636;box-shadow:0 6px 14px -8px rgba(239,150,54,.95)}
+a.pf .ini{font-size:12.5px;font-weight:900;color:#2A1B08;line-height:1;font-family:inherit}
+</style>
+</head><body class="home">
 <div class="intro" id="intro" role="dialog" aria-label="البداية">
   <span class="intro-bg" aria-hidden="true"></span>
   <img class="intro-brain" id="introBrain" src="assets/brain.png?v=8" alt="" aria-hidden="true">
@@ -306,7 +323,7 @@ body{
 <div class="pwrap">
 <div class="htb">
     <div class="wm"><span class="bx"><span class="tx">منصة الشهد</span></span></div>
-    <div class="end"><span class="sp"><svg class="ico" viewBox="0 0 24 24"><path d="M12 3.5l1.9 4.9 4.9 1.9-4.9 1.9L12 17.1l-1.9-4.9L5.2 10.3l4.9-1.9z"/><path d="M18.5 16.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg></span><svg class="ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.4"/><path d="M20 20l-4.4-4.4"/></svg><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="8.4" r="3.7"/><path d="M4.8 20c.7-3.7 3.7-5.7 7.2-5.7s6.5 2 7.2 5.7"/></svg></div>
+    <div class="end"><span class="sp"><svg class="ico" viewBox="0 0 24 24"><path d="M12 3.5l1.9 4.9 4.9 1.9-4.9 1.9L12 17.1l-1.9-4.9L5.2 10.3l4.9-1.9z"/><path d="M18.5 16.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg></span><svg class="ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.4"/><path d="M20 20l-4.4-4.4"/></svg><a class="pf" href="signup.html?v=37" aria-label="سجّل بياناتك"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="8.4" r="3.7"/><path d="M4.8 20c.7-3.7 3.7-5.7 7.2-5.7s6.5 2 7.2 5.7"/></svg></a></div>
   </div>
 
 <section class="hero">
@@ -316,7 +333,7 @@ body{
     <div class="nm">أستاذ عصام جاد</div>
     <h1>رحلتك تبدأ مع عصام جاد<br>خد أول خطوة.. وأنت واثق</h1>
     <p class="ps">تجربة تعليمية متكاملة.. كل تفصيلة فيها معمولة عشانك</p>
-    <div class="cta"><a class="btn" href="signup.html">سجل وخد أول خطوة</a></div>
+    <div class="cta"><a class="btn" href="signup.html?v=37">سجل وخد أول خطوة</a></div>
   </div>
   <div class="peek"></div>
 </section>
@@ -346,7 +363,7 @@ body{
 
   <section class="sec" id="level">
     <div class="rv" style="--i:0"><div class="sway">
-      <a class="level" id="levelCard" href="lesson.html">
+      <a class="level" id="levelCard" href="lesson.html?v=37">
         <span class="pl"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
         <span>
           <b id="levelGrade">مستواك: مبتدئ</b>
@@ -383,9 +400,9 @@ body{
     </div>
     <div class="rv" style="--i:1"><div class="sway">
       <div class="subs">
-        <a class="scard" href="courses.html?subject=الرياضيات" style="background:#FFEFF2"><div class="bd" style="background:#F43F5E">∑</div><b>الرياضيات</b></a>
-        <a class="scard" href="courses.html?subject=القدرات" style="background:#FFF4E2"><div class="bd" style="background:#EF9636">◆</div><b>القدرات</b></a>
-        <a class="scard" href="courses.html?subject=موهبة" style="background:#EDF3E2"><div class="bd" style="background:#4C6C2A">★</div><b>موهبة</b></a>
+        <a class="scard" href="courses.html?subject=الرياضيات&v=37" style="background:#FFEFF2"><div class="bd" style="background:#F43F5E">∑</div><b>الرياضيات</b></a>
+        <a class="scard" href="courses.html?subject=القدرات&v=37" style="background:#FFF4E2"><div class="bd" style="background:#EF9636">◆</div><b>القدرات</b></a>
+        <a class="scard" href="courses.html?subject=موهبة&v=37" style="background:#EDF3E2"><div class="bd" style="background:#4C6C2A">★</div><b>موهبة</b></a>
       </div>
     </div></div>
   </section>
@@ -399,7 +416,7 @@ body{
 
     <div class="pcards">
       <div class="rv" style="--i:1"><div class="sway">
-        <a class="pcard" href="lesson.html">
+        <a class="pcard" href="lesson.html?v=37">
           <span class="bdg" style="background:#F43F5E">01</span>
           <span class="tx"><b>كورس النسب والتناسب</b><span>كورس · القدرات</span></span>
           <span class="ch">‹</span>
@@ -409,7 +426,7 @@ body{
       <div class="chev"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></div>
 
       <div class="rv" style="--i:2"><div class="sway">
-        <a class="pcard" href="lesson.html">
+        <a class="pcard" href="lesson.html?v=37">
           <span class="bdg" style="background:#EF9636">02</span>
           <span class="tx"><b>كورس الكسور المتكافئة</b><span>كورس · الرياضيات</span></span>
           <span class="ch">‹</span>
@@ -419,7 +436,7 @@ body{
       <div class="chev"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></div>
 
       <div class="rv" style="--i:3"><div class="sway">
-        <a class="pcard" href="lesson.html">
+        <a class="pcard" href="lesson.html?v=37">
           <span class="bdg" style="background:#4C6C2A">03</span>
           <span class="tx"><b>كورس الموهبة والذكاء</b><span>كورس · موهبة</span></span>
           <span class="ch">‹</span>
@@ -427,7 +444,7 @@ body{
       </div></div>
     </div>
 
-    <div class="rv" style="--i:4"><a class="more" href="courses.html">شوف كل الكورسات</a></div>
+    <div class="rv" style="--i:4"><a class="more" href="courses.html?v=37">شوف كل الكورسات</a></div>
   </section>
 
   <section class="sec" id="grades">
@@ -438,14 +455,14 @@ body{
     </div>
     <div class="gcards">
       <div class="rv" style="--i:1"><div class="sway">
-        <a class="gcard" href="courses.html?stage=الابتدائي">
+        <a class="gcard" href="courses.html?stage=الابتدائي&v=37">
           <div class="pic" style="background-size:228% auto;background-position:50% 92%;background-image:url(hero-final13b.jpg?v=27)"></div>
           <span class="rib" style="background:#EF9636">الابتدائي</span>
           <div class="cap"><b>الأول · الثاني · الثالث</b></div>
         </a>
       </div></div>
       <div class="rv" style="--i:2"><div class="sway">
-        <a class="gcard" href="courses.html?stage=الإعدادي">
+        <a class="gcard" href="courses.html?stage=الإعدادي&v=37">
           <div class="blk blk-olive">
             <span class="ic"><svg viewBox="0 0 24 24"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H10v16H5.5A1.5 1.5 0 0 1 4 18.5z"/><path d="M14 4h4.5A1.5 1.5 0 0 1 20 5.5v13a1.5 1.5 0 0 1-1.5 1.5H14z"/></svg></span>
             <svg class="bsq" width="92" height="12" viewBox="0 0 92 12"><path d="M3 8c11-6 21 4 32-1s21 5 32-1 14 2 22-1"/></svg>
@@ -455,7 +472,7 @@ body{
         </a>
       </div></div>
       <div class="rv" style="--i:3"><div class="sway">
-        <a class="gcard" href="courses.html?stage=الثانوي">
+        <a class="gcard" href="courses.html?stage=الثانوي&v=37">
           <div class="blk">
             <span class="ic"><svg viewBox="0 0 24 24"><path d="M2.6 8.7L12 4.3l9.4 4.4L12 13z"/><path d="M6.6 10.7v4.5c0 1.6 2.4 2.9 5.4 2.9s5.4-1.3 5.4-2.9v-4.5"/><path d="M21 9.3v4.3"/></svg></span>
             <svg class="bsq" width="92" height="12" viewBox="0 0 92 12"><path d="M3 8c11-6 21 4 32-1s21 5 32-1 14 2 22-1"/></svg>
@@ -474,11 +491,11 @@ body{
     </div>
     <div class="rv" style="--i:1"><div class="sway">
       <div class="tch">
-        <span class="ph"><img src="assets/desk-full.jpg" alt=""></span>
+        <span class="ph"><img src="assets/desk-full.jpg?v=37" alt=""></span>
         <span class="tx">
           <b>أستاذ عصام جاد</b>
           <p>معلم محترف أول رياضيات معتمد من البورد البريطاني واتحاد المعلمين العرب مدرب معتمد في الأكاديمية</p>
-          <a class="lk" href="about.html">اعرف أكتر ‹</a>
+          <a class="lk" href="about.html?v=37">اعرف أكتر ‹</a>
         </span>
       </div>
     </div></div>
@@ -502,10 +519,10 @@ body{
 <nav class="tabs">
   <div class="inner">
     <span class="tpill" id="tpill"></span>
-    <a href="index.html" class="on"><svg viewBox="0 0 24 24"><path d="M4 10.5L12 4l8 6.5V20H4z"/></svg><span>الرئيسية</span></a>
-    <a href="courses.html"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="6" height="15" rx="1"/><rect x="14" y="5" width="6" height="15" rx="1"/></svg><span>المكتبة</span></a>
-    <a href="exam.html"><svg viewBox="0 0 24 24"><rect x="4.5" y="4" width="15" height="16" rx="2"/><path d="M8.5 9.5h7M8.5 14h4"/></svg><span>الاختبارات</span></a>
-    <a href="result.html"><svg viewBox="0 0 24 24"><path d="M5 18V9M12 18V5M19 18v-6"/></svg><span>تقدّمي</span></a>
+    <a href="index.html?v=37" class="on"><svg viewBox="0 0 24 24"><path d="M4 10.5L12 4l8 6.5V20H4z"/></svg><span>الرئيسية</span></a>
+    <a href="courses.html?v=37"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="6" height="15" rx="1"/><rect x="14" y="5" width="6" height="15" rx="1"/></svg><span>المكتبة</span></a>
+    <a href="exam.html?v=37"><svg viewBox="0 0 24 24"><rect x="4.5" y="4" width="15" height="16" rx="2"/><path d="M8.5 9.5h7M8.5 14h4"/></svg><span>الاختبارات</span></a>
+    <a href="result.html?v=37"><svg viewBox="0 0 24 24"><path d="M5 18V9M12 18V5M19 18v-6"/></svg><span>تقدّمي</span></a>
   </div>
 </nav>
 <script>
@@ -580,7 +597,7 @@ body{
   refreshLinks();
 })();
 </script>
-<script src="assets/site.js" defer></script>
+<script src="assets/site.js?v=37" defer></script>
 <script>
 /* the level card speaks for the student who registered on this device */
 (function () {
@@ -588,17 +605,18 @@ body{
       g = document.getElementById('levelGrade'),
       nx = document.getElementById('levelNext');
   if (!card || !g || !nx) return;
-  var st = null;
+  var st = null, VQ = window.__SV ? '?v=' + window.__SV : '';
   try { st = JSON.parse(localStorage.getItem('esam_student') || 'null'); } catch (e) {}
   if (st && st.grade) {
     g.textContent = 'مستواك: ' + st.grade;
     nx.textContent = 'أول درس مستنيك: كورس النسب والتناسب';
-    card.setAttribute('href', 'lesson.html');
+    card.setAttribute('href', 'lesson.html' + VQ);
   } else {
     g.textContent = 'لسه مسجلتش';
     nx.textContent = 'سجّل الأول وخد أول درس';
-    card.setAttribute('href', 'signup.html');
+    card.setAttribute('href', 'signup.html' + VQ);
   }
 })();
 </script>
+<script src="assets/avatar.js?v=37" defer></script>
 </body></html>
