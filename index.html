@@ -613,7 +613,7 @@ a.pf .ini{font-size:12.5px;font-weight:900;color:#2A1B08;line-height:1;font-fami
     if (!label) return;
     var st = null;
     try { st = JSON.parse(localStorage.getItem('esam_student') || 'null'); } catch (e) {}
-    g.textContent = 'مستواك: ' + label;
+    g.textContent = (st && st.name) ? ('مستواك: ' + label) : ('الصف اللي اخترته: ' + label);
     if (st && st.name) {
       st.grade = label;
       try { localStorage.setItem('esam_student', JSON.stringify(st)); } catch (e) {}
@@ -683,7 +683,7 @@ a.pf .ini{font-size:12.5px;font-weight:900;color:#2A1B08;line-height:1;font-fami
     try { pick = JSON.parse(localStorage.getItem('esam_pick') || 'null'); } catch (e) {}
     if (pick && pick.grade) {
       /* they have not registered yet, but they did pick a grade: the card follows it */
-      g.textContent = 'مستواك: ' + pick.grade;
+      g.textContent = 'الصف اللي اخترته: ' + pick.grade;
       nx.textContent = 'سجّل الأول وخد أول درس';
     } else {
       g.textContent = 'لسه مسجلتش';
