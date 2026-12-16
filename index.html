@@ -548,8 +548,12 @@
     st.setProperty('--hr',(r.width*0.26)+'px');
     intro.className+=' go';
   }
-  requestAnimationFrame(function(){ requestAnimationFrame(place); });
-  window.addEventListener('load',function(){ requestAnimationFrame(place); });
+  /* measure once the hero photo has its real size and the fonts have settled,
+     so the brain lands on the exact pixel the page's own hero will sit on */
+  function start(){ requestAnimationFrame(function(){ requestAnimationFrame(place); }); }
+  if(document.readyState==='complete'){ start(); }
+  else { window.addEventListener('load',start); }
+  if(document.fonts && document.fonts.ready && document.fonts.ready.then){ document.fonts.ready.then(start); }
 })();
 </script>
 
