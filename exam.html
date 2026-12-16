@@ -92,7 +92,7 @@ body{background:var(--cream);color:var(--ink);font-family:'Cairo',system-ui,-app
 @keyframes pulse{0%,100%{box-shadow:0 16px 30px -14px rgba(244,63,94,.85),0 0 0 0 rgba(244,63,94,.42)}50%{box-shadow:0 16px 30px -14px rgba(244,63,94,.85),0 0 0 12px rgba(244,63,94,0)}}
 
 </style>
-<meta name="theme-color" content="#22350F"><link rel="icon" type="image/svg+xml" href="assets/favicon.svg"></head>
+<meta name="theme-color" content="#22350F"><link rel="icon" type="image/svg+xml" href="assets/favicon.svg"><noscript><style>.rv{opacity:1 !important;transform:none !important}.sq path{stroke-dashoffset:0 !important}</style></noscript></head>
 <body>
 <div class="app">
   <header class="htb">
@@ -157,6 +157,12 @@ body{background:var(--cream);color:var(--ink);font-family:'Cairo',system-ui,-app
     rv.forEach(function(e){ io.observe(e); });
     secs.forEach(function(e){ io.observe(e); });
   }
+
+  /* safety net: the content must never stay invisible if the observer never fires */
+  setTimeout(function(){
+    rv.forEach(function(e){ e.classList.add('in'); });
+    secs.forEach(function(e){ e.classList.add('in'); });
+  }, 1200);
   var tabs = [].slice.call(document.querySelectorAll('[data-tab]'));
   var pill = document.getElementById('pill');
   function movePill(el){

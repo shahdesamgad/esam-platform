@@ -259,7 +259,7 @@ body{
 .tabs a.bump svg{animation:bump .5s ease}
 @keyframes bump{0%{transform:translateY(0) scale(1)}40%{transform:translateY(-5px) scale(1.14)}100%{transform:translateY(0) scale(1)}}
 </style>
-</head><body class="home">
+<noscript><style>.rv{opacity:1 !important;transform:none !important}.sq path{stroke-dashoffset:0 !important}</style></noscript></head><body class="home">
 <div class="intro" id="intro" role="dialog" aria-label="البداية">
   <span class="intro-bg" aria-hidden="true"></span>
   <img class="intro-brain" id="introBrain" src="assets/brain.png?v=8" alt="" aria-hidden="true">
@@ -525,6 +525,12 @@ body{
     rv.forEach(function(e){ io.observe(e); });
     secs.forEach(function(e){ io.observe(e); });
   }
+
+  /* safety net: the content must never stay invisible if the observer never fires */
+  setTimeout(function(){
+    rv.forEach(function(e){ e.classList.add('in'); });
+    secs.forEach(function(e){ e.classList.add('in'); });
+  }, 1200);
 
   /* the tab pill follows the real current screen */
   var pill = document.getElementById('tpill');
