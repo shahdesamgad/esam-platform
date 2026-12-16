@@ -612,8 +612,16 @@ a.pf .ini{font-size:12.5px;font-weight:900;color:#2A1B08;line-height:1;font-fami
     nx.textContent = 'أول درس مستنيك: كورس النسب والتناسب';
     card.setAttribute('href', 'lesson.html' + VQ);
   } else {
-    g.textContent = 'لسه مسجلتش';
-    nx.textContent = 'سجّل الأول وخد أول درس';
+    var pick = null;
+    try { pick = JSON.parse(localStorage.getItem('esam_pick') || 'null'); } catch (e) {}
+    if (pick && pick.grade) {
+      /* they have not registered yet, but they did pick a grade: the card follows it */
+      g.textContent = 'مستواك: ' + pick.grade;
+      nx.textContent = 'سجّل الأول وخد أول درس';
+    } else {
+      g.textContent = 'لسه مسجلتش';
+      nx.textContent = 'سجّل الأول وخد أول درس';
+    }
     card.setAttribute('href', 'signup.html' + VQ);
   }
 })();
