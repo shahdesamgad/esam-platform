@@ -228,6 +228,27 @@ body{background:var(--cream);color:var(--ink);font-family:'Cairo',system-ui,-app
   }
   window.addEventListener('load', function(){ movePill(document.querySelector('[data-tab].on')); });
   window.addEventListener('resize', function(){ movePill(document.querySelector('[data-tab].on')); });
+
+  /* the subject filter, the same behaviour the live page had through assets/site.js */
+  var frow = document.querySelector('.fpills');
+  var clist = document.querySelector('.clist');
+  if (frow && clist) {
+    frow.addEventListener('click', function (e) {
+      var p = e.target.closest('.fpill');
+      if (!p) return;
+      e.preventDefault();
+      Array.prototype.forEach.call(frow.querySelectorAll('.fpill'), function (x) { x.classList.remove('on'); });
+      p.classList.add('on');
+      var label = p.textContent.trim();
+      Array.prototype.forEach.call(clist.querySelectorAll('.ccard'), function (card) {
+        var cat = card.querySelector('.cat');
+        var text = cat ? cat.textContent : '';
+        var show = !label || label === 'الكل' || text.indexOf(label) >= 0;
+        var box = card.closest('.rv') || card;
+        box.style.display = show ? '' : 'none';
+      });
+    });
+  }
 })();
 </script>
 </body>

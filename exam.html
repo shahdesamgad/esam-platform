@@ -178,6 +178,24 @@ body{background:var(--cream);color:var(--ink);font-family:'Cairo',system-ui,-app
   }
   window.addEventListener('load', function(){ movePill(document.querySelector('[data-tab].on')); });
   window.addEventListener('resize', function(){ movePill(document.querySelector('[data-tab].on')); });
+
+  /* answer selection, and the two controls the exam cannot offer yet, the same
+     behaviour the live page had through assets/site.js */
+  var opts = document.querySelector('.opts');
+  if (opts) {
+    opts.addEventListener('click', function (e) {
+      var o = e.target.closest('.opt');
+      if (!o) return;
+      Array.prototype.forEach.call(opts.querySelectorAll('.opt'), function (x) { x.classList.remove('sel'); });
+      o.classList.add('sel');
+    });
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('a.skip, a.next'), function (el) {
+    el.setAttribute('aria-disabled', 'true');
+    el.style.opacity = '.45';
+    el.style.cursor = 'default';
+    el.addEventListener('click', function (e) { e.preventDefault(); });
+  });
 })();
 </script>
 </body>
