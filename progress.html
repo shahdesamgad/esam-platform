@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>window.__SV='37';(function(){try{var ok=function(t){var v=(t||'').trim();if(v&&v!==window.__SV){var u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.toString());}};if(window.fetch){fetch('version.json?cb='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(ok).catch(function(){});}}catch(e){}})();</script>
+
+<title>منصة الشهد — تفصيل نتيجتك (v37)</title>
+<style>
+:root{--cream:#F2EBD7;--paper:#FFF9EE;--ink:#23282F;--coral:#F43F5E;--olive:#4C6C2A;--orange:#EF9636;--gold:#F3C04A;--muted:#6F6A5B}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--cream);color:var(--ink);font-family:'Cairo',system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased}
+.app{width:100%;max-width:480px;margin:0 auto;position:relative;padding-bottom:96px}
+.htb{height:62px;background:var(--cream);display:flex;align-items:center;justify-content:space-between;padding:0 13px}
+.htb .bk{width:34px;height:34px;border-radius:50%;background:rgba(76,108,42,.10);display:grid;place-items:center;text-decoration:none}
+.htb .bk svg{width:19px;height:19px;stroke:#35521f;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.htb .bx{border:1.6px solid #C9C2A6;border-radius:22px;padding:7px 20px 9px}
+.htb .tx{font-size:21px;font-weight:800;color:#35521f;line-height:1}
+.htb .end{display:flex;align-items:center;gap:12px;min-width:34px;justify-content:flex-end}
+.htb .end .ico{width:23px;height:23px;stroke:#35521f;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.sec{padding:24px 20px 0}
+.kick{font-size:12.5px;font-weight:800;color:var(--coral);margin:0}
+.h1{font-size:29px;line-height:1.25;font-weight:900;letter-spacing:-.5px;margin:3px 0 0}
+.h1 em{font-style:normal;color:var(--coral)}
+.h2{font-size:21px;line-height:1.3;font-weight:900;margin:0}
+.h2 em{font-style:normal;color:var(--coral)}
+.sq{display:block;margin:9px 0 0}
+.sq path{stroke:var(--gold);stroke-width:4.5;fill:none;stroke-linecap:round}
+.num{unicode-bidi:isolate;direction:ltr;display:inline-block;font-weight:900}
+.card{background:var(--paper);border-radius:22px;padding:16px;margin-top:12px;box-shadow:0 14px 26px -22px rgba(35,40,47,.8)}
+.score{display:none;align-items:baseline;gap:9px;margin-top:14px}
+.score.on{display:flex}
+.score b{font-size:34px;font-weight:900;color:var(--olive);line-height:1}
+.score span{font-size:14px;font-weight:800;color:var(--muted)}
+.sk{margin-top:2px}
+.sk+.sk{margin-top:18px;border-top:1px solid rgba(76,108,42,.12);padding-top:16px}
+.skh{display:flex;align-items:center;justify-content:space-between;font-size:14.5px;font-weight:800}
+.skh .v{color:var(--olive);font-weight:900}
+.bar{height:9px;border-radius:99px;background:rgba(76,108,42,.13);margin-top:9px;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:99px;background:var(--olive)}
+.bar i.warn{background:var(--orange)}
+.skt{margin-top:7px;font-size:12px;font-weight:800;color:var(--olive)}
+.skt.warn{color:#C9761F}
+.rq .q{font-size:15px;font-weight:800;line-height:1.9;margin:0}
+.rq .no{display:inline-block;font-size:11.5px;font-weight:900;color:#fff;background:var(--coral);border-radius:8px;padding:2px 9px;margin-bottom:9px}
+.rq .a{margin:11px 0 0;font-size:13.5px;font-weight:800;color:#2F4A17;background:rgba(76,108,42,.10);border-radius:12px;padding:9px 11px;line-height:1.8}
+.rq .w{margin:8px 0 0;font-size:13px;font-weight:700;color:#5E5B4E;line-height:1.9}
+.nx .k{font-size:12px;font-weight:900;color:#C9761F}
+.nx b{display:block;font-size:19px;font-weight:900;margin-top:5px;color:var(--ink)}
+.nx p{margin:8px 0 0;font-size:13px;font-weight:700;color:var(--muted);line-height:1.9}
+.btn{display:flex;align-items:center;justify-content:center;gap:9px;height:52px;border-radius:16px;background:var(--orange);color:#2A1B08;font-size:15.5px;font-weight:900;text-decoration:none;margin-top:14px;box-shadow:0 14px 26px -14px rgba(239,150,54,.85)}
+.btn svg{width:19px;height:19px;stroke:#2A1B08;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.good{text-align:center;padding:22px 16px}
+.good b{display:block;font-size:17px;font-weight:900}
+.good p{margin:8px 0 0;font-size:13px;font-weight:700;color:var(--muted);line-height:1.9}
+.empty{display:none}
+.empty.on{display:block}
+.tabs{position:fixed;inset-inline:0;bottom:0;height:70px;max-width:480px;margin-inline:auto;background:rgba(255,249,238,.96);backdrop-filter:blur(12px);border-top:1px solid rgba(76,108,42,.14);display:flex;align-items:center}
+.tabs a{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;height:100%;text-decoration:none;color:#8B8776;font-size:11px;font-weight:800}
+.tabs a svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.tabs a.on{color:var(--olive)}
+</style>
+<style id="v37">
+/* footer contact links read as links, and the profile mark in the header */
+.ft .row,.ft .ct{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap}
+.ft a.ci{display:inline-flex;align-items:center;gap:9px;font-size:15.5px;font-weight:900;color:#3A5420;
+  text-decoration:none;padding:9px 15px;border-radius:14px;background:rgba(76,108,42,.09);
+  border:1.5px solid rgba(76,108,42,.22);-webkit-tap-highlight-color:transparent}
+.ft a.ci svg{width:20px;height:20px;stroke:#3A5420;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.ft a.ci span{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px;
+  text-decoration-color:rgba(58,84,32,.42)}
+.ft a.ci:active{background:rgba(76,108,42,.18)}
+a.pf{width:23px;height:23px;border-radius:50%;display:grid;place-items:center;text-decoration:none;
+  -webkit-tap-highlight-color:transparent;flex:none}
+a.pf.on{background:#EF9636;box-shadow:0 6px 14px -8px rgba(239,150,54,.95)}
+a.pf .ini{font-size:12.5px;font-weight:900;color:#2A1B08;line-height:1;font-family:inherit}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="htb">
+    <a class="bk" href="result.html?v=37" aria-label="رجوع"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    <span class="bx"><span class="tx">منصة الشهد</span></span>
+    <div class="end"><a class="pf" href="signup.html?v=37" aria-label="سجّل بياناتك"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="8.4" r="3.7"/><path d="M4.8 20c.7-3.7 3.7-5.7 7.2-5.7s6.5 2 7.2 5.7"/></svg></a></div>
+  </div>
+
+  <section class="sec">
+    <p class="kick">تقدّمي</p>
+    <h1 class="h1">تفصيل <em>نتيجتك</em></h1>
+    <svg class="sq" width="110" height="14" viewBox="0 0 110 14"><path d="M4 9c14-7 26 5 40-1s26 6 40-1 18 3 22-1"/></svg>
+    <div class="score" id="scoreLine"></div>
+  </section>
+
+  <div class="empty" id="empty">
+    <section class="sec">
+      <div class="card good">
+        <b>لسه معملتش اختبار</b>
+        <p>أول ما تخلص الاختبار، هتلاقي هنا تفصيل درجتك في كل مهارة، والأسئلة اللي محتاجة مراجعة، والدرس الجاي.</p>
+        <a class="btn" href="exam.html?v=37">ابدأ الاختبار <svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a>
+      </div>
+    </section>
+  </div>
+
+  <div id="full">
+    <section class="sec" id="skills">
+      <h2 class="h2">درجتك في <em>كل مهارة</em></h2>
+      <div class="card" id="skillsBox"></div>
+    </section>
+    <section class="sec" id="review">
+      <h2 class="h2">الأسئلة اللي <em>محتاجة مراجعة</em></h2>
+      <div id="reviewBox"></div>
+    </section>
+    <section class="sec" id="next">
+      <h2 class="h2">الخطوة <em>اللي بعدها</em></h2>
+      <div id="nextBox"></div>
+    </section>
+  </div>
+</div>
+<nav class="tabs">
+  <a href="index.html?v=37"><svg viewBox="0 0 24 24"><path d="M4 10.5L12 4l8 6.5V20H4z"/></svg><span>الرئيسية</span></a>
+  <a href="courses.html?v=37"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="6" height="15" rx="1"/><rect x="14" y="5" width="6" height="15" rx="1"/></svg><span>المكتبة</span></a>
+  <a href="exam.html?v=37"><svg viewBox="0 0 24 24"><rect x="4.5" y="4" width="15" height="16" rx="2"/><path d="M8.5 9.5h7M8.5 14h4"/></svg><span>الاختبارات</span></a>
+  <a href="result.html?v=37" class="on"><svg viewBox="0 0 24 24"><path d="M5 18V9M12 18V5M19 18v-6"/></svg><span>تقدّمي</span></a>
+</nav>
+<script src="assets/qbank.js?v=37"></script>
+<script>
+/* the three rows on the result page open this page at #skills, #review and #next.
+   everything here comes from the exam the student just finished on this device. */
+(function () {
+  function n(v) { return '<span class="num">' + v + '</span>'; }
+  var QB = window.QB || [], WHY = window.QWHY || [];
+  var d = null;
+  try { d = JSON.parse(localStorage.getItem('esam_last_exam') || 'null'); } catch (e) {}
+  if (!d) { try { d = JSON.parse(sessionStorage.getItem('esam_last_exam') || 'null'); } catch (e) {} }
+  if (!d) {
+    var raw = new URLSearchParams(location.search).get('s');
+    if (raw) {
+      var f = raw.split(',').filter(function (x) { return x === '0' || x === '1'; });
+      if (f.length) d = { res: f.map(function (x) { return x === '1' ? 1 : 0; }), total: f.length };
+    }
+  }
+  var full = document.getElementById('full'), empty = document.getElementById('empty'),
+      scoreLine = document.getElementById('scoreLine');
+  if (!d || !d.res || !d.res.length || !QB.length || d.res.length !== QB.length) {
+    full.style.display = 'none';
+    empty.classList.add('on');
+    return;
+  }
+  var sc = d.res.filter(function (x) { return x === 1; }).length, tot = d.res.length;
+  scoreLine.innerHTML = '<b>' + n(sc) + '</b><span>من ' + n(tot) + '</span>';
+  scoreLine.classList.add('on');
+
+  var order = [], by = {};
+  QB.forEach(function (q, i) {
+    if (!by[q.course]) { by[q.course] = { ok: 0, n: 0 }; order.push(q.course); }
+    by[q.course].n++;
+    if (d.res[i] === 1) by[q.course].ok++;
+  });
+  var html = '';
+  order.forEach(function (c) {
+    var s = by[c], pct = Math.round(s.ok / s.n * 100), all = s.ok === s.n;
+    html += '<div class="sk"><div class="skh"><span>' + c + '</span><span class="v">' +
+      n(s.ok) + ' / ' + n(s.n) + '</span></div>' +
+      '<div class="bar"><i class="' + (all ? '' : 'warn') + '" style="width:' + pct + '%"></i></div>' +
+      '<div class="skt ' + (all ? '' : 'warn') + '">' +
+      (all ? 'تمام، كل أسئلة المهارة صح' : 'فيها أسئلة محتاجة مراجعة') + '</div></div>';
+  });
+  document.getElementById('skillsBox').innerHTML = html;
+
+  var wrong = [];
+  d.res.forEach(function (r, i) { if (r === 0) wrong.push(i); });
+  var rev = '';
+  if (!wrong.length) {
+    rev = '<div class="card good"><b>مفيش ولا سؤال محتاج مراجعة</b><p>جاوبت على كل الأسئلة صح.</p></div>';
+  } else {
+    wrong.forEach(function (i) {
+      rev += '<div class="card rq"><span class="no">سؤال ' + n(i + 1) + '</span>' +
+        '<p class="q">' + QB[i].q + '</p>' +
+        '<p class="a"><b>الإجابة الصح: </b>' + QB[i].opts[QB[i].a] + '</p>' +
+        '<p class="w"><b>ليه: </b>' + (WHY[i] || '') + '</p></div>';
+    });
+  }
+  document.getElementById('reviewBox').innerHTML = rev;
+
+  var weakest = order[0];
+  order.forEach(function (c) {
+    if (by[c].ok / by[c].n < by[weakest].ok / by[weakest].n) weakest = c;
+  });
+  var st = null;
+  try { st = JSON.parse(localStorage.getItem('esam_student') || 'null'); } catch (e) {}
+  var tail = (sc === tot)
+    ? 'ده الدرس اللي بيبني على اللي خلصته.'
+    : 'ده الدرس اللي بيبني على اللي خلصته، وفيه مراجعة لـ' + weakest + '.';
+  document.getElementById('nextBox').innerHTML =
+    '<div class="card nx"><span class="k">الدرس الجاي</span><b>التناسب العكسي</b>' +
+    '<p>' + tail + (st && st.grade ? ' لصفك: ' + st.grade + '.' : '') + '</p>' +
+    '<a class="btn" href="lesson.html?v=37">افتح الدرس <svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a></div>';
+})();
+</script>
+<script src="assets/avatar.js?v=37" defer></script>
+</body>
+</html>
