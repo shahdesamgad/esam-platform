@@ -2,6 +2,7 @@
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>منصة الشهد التعليمية</title><style>
+  @font-face{font-family:'Cairo';font-style:normal;font-weight:200 1000;font-display:swap;src:url(fonts/cairo-ar.woff2) format('woff2')}
   :root{
     --cream:#F2EBD7; --cream2:#FBF7E9; --mint:#E8F0D8; --olive:#4C6C2A;
     --olive-d:#3A5420; --orange:#EF9636; --ink:#2B2A22; --grey:#6B6B5E;
@@ -10,7 +11,7 @@
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html,body{margin:0}
   body{background:var(--cream);color:var(--ink);text-align:right;letter-spacing:0;
-    font-family:'Noto Sans Arabic','Noto Kufi Arabic',system-ui,-apple-system,sans-serif;
+    font-family:"Cairo",-apple-system,"SF Arabic",system-ui,sans-serif;
     font-size:14px;line-height:1.8;padding-bottom:96px}
   a{text-decoration:none;color:inherit}
   svg{display:block}
@@ -122,13 +123,17 @@
   .ct .ci .tx{font-size:13.5px;font-weight:700;color:var(--olive-d);line-height:1.4;white-space:nowrap}
 
   /* ---- tabbar ---- */
-  .tabbar{position:fixed;inset-inline:0;bottom:0;height:72px;z-index:60;background:var(--cream);
-    border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-around;
-    padding-bottom:6px}
-  .tabbar a{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11px;
-    font-weight:700;color:var(--grey)}
-  .tabbar a.on{color:var(--olive-d)}
-  .tabbar .ico{width:22px;height:22px;stroke:currentColor}
+  .tabbar{position:fixed;inset-inline:0;bottom:0;height:74px;z-index:60;background:#F2EBD7;
+    display:flex;align-items:center;justify-content:space-around;
+    padding:0 6px}
+  .tabbar a{display:flex;flex-direction:column;align-items:center;gap:5px;font-size:10px;
+    font-weight:600;color:#8A9680}
+  .tabbar a.on{color:#3F5E22}
+  .tabbar .ico{width:22px;height:22px;stroke:#8A9680;fill:none;stroke-width:1.9;
+    stroke-linecap:round;stroke-linejoin:round}
+  .tabbar a.on .ico{stroke:#3F5E22}
+  .tabbar .ic{width:38px;height:30px;border-radius:15px;display:flex;align-items:center;justify-content:center}
+  .tabbar a.on .ic{background:#E8F0D8}
 
   /* ---- back bar ---- */
   .bbar{position:sticky;top:0;z-index:40;height:56px;background:var(--cream);
@@ -287,7 +292,7 @@
     stroke-linecap:round;stroke-linejoin:round}
   .htb .wm .bx{border:1px solid rgba(251,243,222,.30);border-radius:12px;padding:5px 13px;
     display:flex;align-items:center}
-  .htb .wm .tx{font-family:'Noto Kufi Arabic',sans-serif;font-weight:700;font-size:20px;
+  .htb .wm .tx{font-family:inherit;font-weight:800;font-size:20px;
     letter-spacing:0;word-spacing:3px;color:#FBF3DE;line-height:1.25}
   .htb .end .ico{width:23px;height:23px}
   .htb .end{margin-inline-start:auto;display:flex;align-items:center;gap:16px}
@@ -380,7 +385,7 @@
   .feat .pb3 svg{width:20px;height:20px;stroke:#2A1B08;fill:none;margin-inline-start:2px}
 
   /* tab bar: active pill */
-  .tabbar a.on{background:var(--mint);border-radius:16px;padding:6px 14px 4px}
+  /* tab bar: active pill sits behind the icon only */
 
   /* courses carousel: his card anatomy in our dressing */
   .csec{margin-top:34px}
@@ -433,7 +438,7 @@
 
   /* ---------- production shell ---------- */
   html{background:#22350F;-webkit-text-size-adjust:100%}
-  body{font-family:'Noto Kufi Arabic',system-ui,-apple-system,sans-serif}
+  body{font-family:"Cairo",-apple-system,"SF Arabic",system-ui,sans-serif}
   body{max-width:430px;margin:0 auto;background:var(--cream);min-height:100vh;
     box-shadow:0 0 0 1px rgba(0,0,0,.06);padding-bottom:96px}
   .tabbar,.fixedbtm{inset-inline:auto;left:50%;transform:translateX(-50%);
@@ -450,38 +455,51 @@
   .fld .errhint{display:none}
   .fld .box.err + .errhint{display:block}
 
-  /* intro: CSS only - the brain appears, the green hero comes up behind it, the brain settles into the hero */
+  /* intro: CSS only - black screen, the brain fades up and grows, the page fades and scales in under it,
+     the brain settles into its place in the photo */
   html.intro-on,body.intro-on{overflow:hidden;height:100%}
   .intro{position:fixed;top:0;right:0;bottom:0;left:0;width:100%;height:100%;z-index:2147483647;overflow:hidden;
-    animation:introGone .3s ease 2.4s forwards}
+    animation:introGone .25s ease 2.15s forwards}
   @keyframes introGone{to{opacity:0;visibility:hidden}}
   .intro-bg{position:absolute;top:0;right:0;bottom:0;left:0;background:#0B0D0A;
-    animation:introBgOut .65s ease 1.05s forwards}
+    animation:introBgOut .85s ease 1.3s forwards}
   @keyframes introBgOut{to{opacity:0}}
-  .intro-brain{position:absolute;left:50%;top:50%;width:200px;height:auto;
-    transform:translate(-50%,-50%) scale(.86);opacity:0;
-    animation:introBrainUp .55s ease .1s forwards,introBrainGo .85s cubic-bezier(.4,0,.2,1) 1.05s forwards}
-  @keyframes introBrainUp{to{opacity:1;transform:translate(-50%,-50%) scale(1)}}
-  @keyframes introBrainGo{to{opacity:0;
-    transform:translate(-50%,-50%) translate(var(--tx,0px),var(--ty,0px)) scale(var(--is,.56))}}
+  /* the stage sits exactly where the hero photograph sits, and the frame is the photo's own cover box,
+     so the brain's landing point is the photo's brain at any screen size - pure CSS, no measuring */
+  .intro-brain{position:absolute;left:50%;top:50%;width:200px;height:auto;pointer-events:none;
+    animation:introBrain 2.15s cubic-bezier(.4,0,.2,1) both}
+  @keyframes introBrain{
+    0%{opacity:0;transform:translate(-50%,-50%) scale(.42);
+      filter:drop-shadow(0 0 6px rgba(240,170,80,.20));animation-timing-function:ease-out}
+    28%{opacity:1;transform:translate(-50%,-50%) scale(.50);
+      filter:drop-shadow(0 0 14px rgba(240,170,80,.45));animation-timing-function:ease-in-out}
+    60%{opacity:1;transform:translate(-50%,-50%) scale(.62);
+      filter:drop-shadow(0 0 30px rgba(240,170,80,.85));animation-timing-function:cubic-bezier(.4,0,.2,1)}
+    91%{opacity:1;transform:translate(-50%,-50%) translate(var(--tx,0px),var(--ty,0px)) scale(var(--is,.9));
+      filter:drop-shadow(0 0 18px rgba(240,170,80,.55));animation-timing-function:linear}
+    100%{opacity:0;transform:translate(-50%,-50%) translate(var(--tx,0px),var(--ty,0px)) scale(var(--is,.9));
+      filter:drop-shadow(0 0 18px rgba(240,170,80,.55))}
+  }
+  /* the page arrives under the brain: fade in and settle from 1.06 */
+  body.home .pwrap{animation:pageIn .85s cubic-bezier(.33,0,.2,1) 1.3s}
+  @keyframes pageIn{from{opacity:0;transform:scale(1.06)}to{opacity:1;transform:none}}
   .intro .intro-skip{position:absolute;bottom:calc(16px + env(safe-area-inset-bottom,0px));left:50%;
     transform:translateX(-50%);border:0;border-radius:999px;background:rgba(255,246,230,.16);
     color:#FFF6E6;font-family:inherit;font-size:12.5px;font-weight:800;letter-spacing:.2px;
-    padding:8px 15px;opacity:.9;cursor:pointer}
+    padding:8px 15px;opacity:.9;cursor:pointer;z-index:5}
   .intro .intro-skip:active{opacity:1;background:rgba(255,246,230,.3)}
   .intro.skip{animation:introGone .28s ease .02s forwards}
   .intro.skip .intro-bg,.intro.skip .intro-brain{animation:none;opacity:0}
-  /* the hero's own parts arrive in order once the brain is on its way */
+  .intro.skip+.pwrap{animation:none}
+  /* the hero's own copy arrives in order once the brain is on its way */
   body.home .hero .in{animation:heroCopyUp .55s ease 1.35s both}
   @keyframes heroCopyUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-  @keyframes heroDadIn{from{opacity:0}to{opacity:.96}}
-  @keyframes heroBrainIn{from{opacity:0}to{opacity:.62}}
   html.no-intro .intro{display:none}
-  html.no-intro body.home .hero .in{animation:none}
+  html.no-intro body.home .hero .in,html.no-intro body.home .pwrap{animation:none}
   @media (prefers-reduced-motion: reduce){
-    .intro{animation:introGone .3s ease .4s forwards}
-    .intro-bg,.intro-brain{animation:none;opacity:0}
-    body.home .hero .in{animation:none}
+    html.intro-on,body.intro-on{overflow:auto;height:auto}
+    .intro{display:none}
+    body.home .pwrap,body.home .hero .in{animation:none}
   }
 </style>
 <style id="barflip">
@@ -499,24 +517,24 @@
   /* home hero: one full-bleed dark photograph, copy over the dark upper part, cream curve at the foot */
   body.home .htb{position:relative;z-index:6}
   body.home .hero{position:relative;overflow:hidden;border-radius:0;padding:0;min-height:0;background:#0A110E;
-    height:calc(var(--vh,100svh) - var(--tabh,72px) - var(--hdh,58px))}
+    height:calc(var(--vh,100svh) - var(--tabh,74px) - var(--hdh,62px))}
   body.home .hero .ph{position:absolute;top:0;right:0;bottom:0;left:0;width:100%;height:100%;
-    object-fit:cover;object-position:50% 94%;z-index:0}
+    object-fit:cover;object-position:50% 88%;z-index:0}
   body.home .hero .scrim{position:absolute;top:0;right:0;bottom:0;left:0;z-index:1;
     background:linear-gradient(180deg,rgba(10,17,14,.88) 0%,rgba(10,17,14,.82) 8%,rgba(10,17,14,.42) 28%,rgba(10,17,14,.10) 42%,rgba(10,17,14,0) 50%)}
-  body.home .hero .in{position:relative;z-index:3;padding:4px 20px 0;text-align:center}
-  body.home .hero .nm{font-size:14px;line-height:1.15;font-weight:700;color:#F3C04A;letter-spacing:.2px;
+  body.home .hero .in{position:relative;z-index:3;padding:12px 22px 0;text-align:center}
+  body.home .hero .nm{font-size:14px;line-height:normal;font-weight:700;color:#F3C04A;letter-spacing:.2px;
     text-shadow:0 1px 10px rgba(0,0,0,.6)}
-  body.home .hero h1{margin:5px 0 0;font-size:20px;line-height:1.36;font-weight:800;color:#fff;
+  body.home .hero h1{margin:6px 0 0;font-size:20.5px;line-height:1.4;font-weight:800;color:#fff;
     text-shadow:0 2px 14px rgba(0,0,0,.6)}
-  body.home .hero .ps{margin:7px 0 0;font-size:10.5px;line-height:1.62;color:#EDF2E2;
+  body.home .hero .ps{margin:8px 0 0;font-size:11.5px;line-height:1.6;color:#EDF2E2;
     text-shadow:0 1px 10px rgba(0,0,0,.65)}
-  body.home .hero .cta{margin-top:11px}
+  body.home .hero .cta{margin-top:14px}
   body.home .hero .cta .btn{display:inline-flex;align-items:center;justify-content:center;
-    width:186px;height:42px;border-radius:6px;background:#F0A030;color:#fff;font-size:14px;font-weight:800;
+    width:166px;height:38px;border-radius:6px;background:#F0A030;color:#fff;font-size:13px;font-weight:800;
     border:0;box-shadow:0 8px 22px rgba(0,0,0,.45);white-space:nowrap;padding:0}
-  body.home .hero .peek{position:absolute;left:0;right:0;bottom:0;height:34px;background:#F2EBD7;
-    border-radius:30px 30px 0 0;z-index:4}
+  body.home .hero .peek{position:absolute;left:0;right:0;bottom:-1px;height:40px;background:#F2EBD7;
+    border-radius:26px 26px 0 0;z-index:4}
 </style>
 <script>
 /* --vh / --tabh / --hdh: the sizes that are actually on screen right now (iOS and Telegram chrome shrink them) */
@@ -529,7 +547,22 @@ s();addEventListener('resize',s,{passive:true});addEventListener('orientationcha
 addEventListener('load',s);document.addEventListener('DOMContentLoaded',s);
 if(window.visualViewport){visualViewport.addEventListener('resize',s);visualViewport.addEventListener('scroll',s);}})();
 </script>
-<meta name="theme-color" content="#22350F"><link rel="stylesheet" href="assets/fonts.css"><link rel="icon" type="image/svg+xml" href="assets/favicon.svg"></head><body class="home">
+<meta name="theme-color" content="#22350F"><link rel="icon" type="image/svg+xml" href="assets/favicon.svg"><style id="hdr14">
+  /* header: cream 62px bar, the wordmark in a rounded outlined pill on the right, icons on the left */
+  body.home .htb{height:62px;background:#F2EBD7;display:flex;align-items:center;justify-content:space-between;
+    padding:0 13px;box-shadow:none;border-bottom:0}
+  body.home .htb .wm{display:flex;align-items:center}
+  body.home .htb .wm .mk{display:none}
+  body.home .htb .wm .bx{border:1.6px solid #C9C2A6;border-radius:22px;padding:7px 20px 9px;background:transparent}
+  body.home .htb .wm .tx{font-size:21px;font-weight:800;color:#35521f;line-height:1;letter-spacing:0;word-spacing:0}
+  body.home .htb .end{display:flex;align-items:center;gap:12px}
+  body.home .htb .end .ico{width:23px;height:23px;stroke:#35521f;fill:none;stroke-width:1.9;
+    stroke-linecap:round;stroke-linejoin:round}
+  body.home .htb .end .sp{width:34px;height:34px;border-radius:50%;background:#E9E4D0;display:flex;
+    align-items:center;justify-content:center;flex:none}
+  body.home .htb .end .sp .ico{width:19px;height:19px}
+</style>
+</head><body class="home">
 <div class="intro" id="intro" role="dialog" aria-label="البداية">
   <span class="intro-bg" aria-hidden="true"></span>
   <img class="intro-brain" id="introBrain" src="assets/brain.png?v=8" alt="" aria-hidden="true">
@@ -557,7 +590,7 @@ if(window.visualViewport){visualViewport.addEventListener('resize',s);visualView
     if(!ph||!el||!ph.naturalWidth) return;
     var r=ph.getBoundingClientRect(), nw=ph.naturalWidth, nh=ph.naturalHeight;
     var k=Math.max(r.width/nw, r.height/nh), dw=nw*k, dh=nh*k;
-    var ox=(r.width-dw)*0.5, oy=(r.height-dh)*0.94;
+    var ox=(r.width-dw)*0.5, oy=(r.height-dh)*0.88;
     var bx=ox+dw*0.4304, by=oy+dh*0.7225, bw=dw*0.4036;
     el.style.setProperty('--tx',(r.left+bx-window.innerWidth/2)+'px');
     el.style.setProperty('--ty',(r.top+by-window.innerHeight/2)+'px');
@@ -572,18 +605,19 @@ if(window.visualViewport){visualViewport.addEventListener('resize',s);visualView
 })();
 </script>
 
+<div class="pwrap">
 <div class="htb">
-    <div class="wm"><span class="mk"><svg viewBox="0 0 24 24"><path d="M12 4l1.9 4.6L18.5 10.5l-4.6 1.9L12 17l-1.9-4.6L5.5 10.5l4.6-1.9z"/></svg></span><span class="bx"><span class="tx">منصة الشهد</span></span></div>
-    <div class="end"><svg class="ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20c1.4-3.8 4.2-5.6 7.5-5.6S18.1 16.2 19.5 20"/></svg></div>
+    <div class="wm"><span class="bx"><span class="tx">منصة الشهد</span></span></div>
+    <div class="end"><span class="sp"><svg class="ico" viewBox="0 0 24 24"><path d="M12 3.5l1.9 4.9 4.9 1.9-4.9 1.9L12 17.1l-1.9-4.9L5.2 10.3l4.9-1.9z"/><path d="M18.5 16.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg></span><svg class="ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.4"/><path d="M20 20l-4.4-4.4"/></svg><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="8.4" r="3.7"/><path d="M4.8 20c.7-3.7 3.7-5.7 7.2-5.7s6.5 2 7.2 5.7"/></svg></div>
   </div>
 
 <section class="hero">
-  <img class="ph" src="assets/hero-bg.jpg?v=11" alt="">
+  <img class="ph" src="hero-bg.jpg" alt="">
   <div class="scrim"></div>
   <div class="in">
     <div class="nm">أستاذ عصام جاد</div>
     <h1>رحلتك تبدأ مع عصام جاد<br>خد أول خطوة.. وأنت واثق</h1>
-    <p class="ps">تجربة تعليمية متكاملة تستحق تبدأ بيها<br>لأن كل تفصيلة معمولة عشانك</p>
+    <p class="ps">تجربة تعليمية متكاملة.. كل تفصيلة فيها معمولة عشانك</p>
     <div class="cta"><a class="btn" href="signup.html">سجل وخد أول خطوة</a></div>
   </div>
   <div class="peek"></div>
@@ -635,9 +669,10 @@ if(window.visualViewport){visualViewport.addEventListener('resize',s);visualView
 </footer>
 
 <nav class="tabbar">
-  <a class="on" href="index.html"><svg class="ico" viewBox="0 0 24 24"><path d="M4 10.5L12 4l8 6.5V20H4z"/></svg><span>الرئيسية</span></a>
-  <a href="courses.html"><svg class="ico" viewBox="0 0 24 24"><rect x="4" y="5" width="6" height="15" rx="1"/><rect x="14" y="5" width="6" height="15" rx="1"/></svg><span>المكتبة</span></a>
-  <a href="exam.html"><svg class="ico" viewBox="0 0 24 24"><rect x="4.5" y="4" width="15" height="16" rx="2"/><path d="M8.5 9.5h7M8.5 14h4"/></svg><span>الاختبارات</span></a>
-  <a href="result.html"><svg class="ico" viewBox="0 0 24 24"><path d="M5 18V9M12 18V5M19 18v-6"/></svg><span>تقدّمي</span></a>
+  <a class="on" href="index.html"><span class="ic"><svg class="ico" viewBox="0 0 24 24"><path d="M4 10.5 12 4l8 6.5V19a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 19z"/><path d="M9.5 20.5v-6h5v6"/></svg></span>الرئيسية</a>
+  <a href="courses.html"><span class="ic"><svg class="ico" viewBox="0 0 24 24"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H10v16H5.5A1.5 1.5 0 0 1 4 18.5z"/><path d="M14 4h4.5A1.5 1.5 0 0 1 20 5.5v13a1.5 1.5 0 0 1-1.5 1.5H14z"/></svg></span>المكتبة</a>
+  <a href="exam.html"><span class="ic"><svg class="ico" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2.5"/><path d="M8 9.5h8M8 14h5"/></svg></span>الاختبارات</a>
+  <a href="result.html"><span class="ic"><svg class="ico" viewBox="0 0 24 24"><path d="M4 19V5"/><path d="M4 19h16"/><path d="M8 19v-5M13 19V9M18 19v-8"/></svg></span>تقدمي</a>
 </nav>
+</div><!--/.pwrap -->
 <script src="assets/site.js" defer></script></body></html>
