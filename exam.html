@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<script>window.__SV='50';(function(){try{var ok=function(t){var v=(t||'').trim();if(v&&v!==window.__SV){var u=new URL(location.href);if(u.searchParams.get('v')!==v){u.searchParams.set('v',v);location.replace(u.toString());}}};if(window.fetch){fetch('version.json?cb='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(ok).catch(function(){});}}catch(e){}})();</script>
+<script>window.__SV='63';(function(){try{var ok=function(t){var v=(t||'').trim();if(v&&v!==window.__SV){var u=new URL(location.href);if(u.searchParams.get('v')!==v){u.searchParams.set('v',v);location.replace(u.toString());}}};if(window.fetch){fetch('version.json?cb='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(ok).catch(function(){});}}catch(e){}})();</script>
 <title>منصة الشهد — الاختبارات</title>
 <style>
 @font-face{font-family:'Cairo';font-style:normal;font-weight:200 1000;font-display:swap;src:url(fonts/cairo-ar.woff2) format('woff2')}
@@ -49,12 +49,13 @@ body{background:var(--cream);color:var(--ink);font-family:'Cairo',system-ui,-app
 .num{unicode-bidi:isolate;direction:ltr;display:inline-block;font-weight:900}
 
 /* tab bar */
-.tabs{position:fixed;inset-inline:0;bottom:0;z-index:9;height:70px;max-width:480px;margin-inline:auto;background:rgba(255,249,238,.94);backdrop-filter:blur(12px);border-top:1px solid rgba(76,108,42,.14)}
+.tabs{position:fixed;inset-inline:0;bottom:0;z-index:9;height:50px;max-width:480px;margin-inline:auto;background:#1B222C;backdrop-filter:blur(12px);border-top:0}
 .tabs .inner{width:100%;max-width:480px;margin:0 auto;height:100%;display:flex;align-items:center;position:relative}
-.tabs .pill{position:absolute;left:0;top:10px;height:48px;border-radius:16px;background:rgba(76,108,42,.13);transition:transform .45s cubic-bezier(.3,.85,.2,1),width .45s cubic-bezier(.3,.85,.2,1)}
-.tabs a{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;height:100%;text-decoration:none;color:#8B8776;font-size:11px;font-weight:800;position:relative;z-index:1}
-.tabs a svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
-.tabs a.on{color:var(--olive)}
+.tabs .pill{position:absolute;left:0;top:10px;height:48px;border-radius:16px;background:transparent;transition:transform .45s cubic-bezier(.3,.85,.2,1),width .45s cubic-bezier(.3,.85,.2,1)}
+.tabs a{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;height:100%;text-decoration:none;color:#fff;font-size:9px;font-weight:800;position:relative;z-index:1}
+.tabs a svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.tabs a.on{color:#FDCC6D}
+@media (hover:hover) and (pointer:fine){.tabs a:hover{color:#FDCC6D}}
 .tabs a.bump svg{animation:bump .5s ease}
 @keyframes bump{0%{transform:translateY(0) scale(1)}40%{transform:translateY(-5px) scale(1.14)}100%{transform:translateY(0) scale(1)}}
 
@@ -299,7 +300,7 @@ body.home .hero .peek{display:none}
 })();
 </script>
 
-<script src="assets/qbank.js?v=55"></script>
+<script src="assets/qbank.js?v=63"></script>
 <script>
 /* the exam: the questions come from assets/qbank.js, so the exam and the
    progress page always agree. every number in an Arabic sentence sits in its
@@ -381,8 +382,8 @@ body.home .hero .peek{display:none}
   render();
 })();
 </script>
-<script src="assets/avatar.js?v=55" defer></script>
-<script src="assets/catalog.js?v=62" defer></script>
-<script src="assets/panels.js?v=62" defer></script>
+<script src="assets/avatar.js?v=63" defer></script>
+<script src="assets/catalog.js?v=63" defer></script>
+<script src="assets/panels.js?v=63" defer></script>
 </body>
 </html>
