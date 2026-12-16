@@ -2,6 +2,20 @@
   'use strict';
   function all(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
 
+  /* the grade the student picked on this device. it is remembered the moment the
+     chip is tapped, and a registered student's own grade follows it. */
+  var PICK_KEY = 'esam_pick';
+  function rememberGrade(grade) {
+    if (!grade) return;
+    try { localStorage.setItem(PICK_KEY, JSON.stringify({ grade: grade, at: Date.now() })); } catch (err) {}
+    var st = null;
+    try { st = JSON.parse(localStorage.getItem('esam_student') || 'null'); } catch (err) {}
+    if (st && st.name) {
+      st.grade = grade;
+      try { localStorage.setItem('esam_student', JSON.stringify(st)); } catch (err) {}
+    }
+  }
+
   /* ================= home: stage tabs, grade chips, subject cards ================= */
   var STAGES = {
     'الابتدائي': ['الثالث', 'الرابع', 'الخامس', 'السادس'],
@@ -275,6 +289,15 @@
   if (suCreate) {
     var suChips = all('.chips span');
     var suGrade = '';
+    var suPick = null;
+    try { suPick = JSON.parse(localStorage.getItem(PICK_KEY) || 'null'); } catch (err) {}
+    if (suPick && suPick.grade) {
+      var suMatch = suChips.filter(function (c) { return c.textContent.trim() === suPick.grade; })[0];
+      if (suMatch) {
+        suChips.forEach(function (x) { x.classList.remove('on'); });
+        suMatch.classList.add('on');
+      }
+    }
     suChips.forEach(function (chip) {
       if (chip.classList.contains('on')) suGrade = chip.textContent.trim();
       chip.addEventListener('click', function (e) {
@@ -282,6 +305,7 @@
         suChips.forEach(function (x) { x.classList.remove('on'); });
         chip.classList.add('on');
         suGrade = chip.textContent.trim();
+        rememberGrade(suGrade);
       });
     });
     var suNameBox = suName ? suName.closest('.box') : null;
