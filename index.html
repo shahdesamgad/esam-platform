@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<script>window.__SV='56';(function(){try{var ok=function(t){var v=(t||'').trim();if(v&&v!==window.__SV){var u=new URL(location.href);if(u.searchParams.get('v')!==v){u.searchParams.set('v',v);location.replace(u.toString());}}};if(window.fetch){fetch('version.json?cb='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(ok).catch(function(){});}}catch(e){}})();</script>
+<script>window.__SV='57';(function(){try{var ok=function(t){var v=(t||'').trim();if(v&&v!==window.__SV){var u=new URL(location.href);if(u.searchParams.get('v')!==v){u.searchParams.set('v',v);location.replace(u.toString());}}};if(window.fetch){fetch('version.json?cb='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(ok).catch(function(){});}}catch(e){}})();</script>
 <title>منصة الشهد التعليمية</title>
 <style>
 @font-face{font-family:'Cairo';font-style:normal;font-weight:200 1000;font-display:swap;src:url(fonts/cairo-ar.woff2) format('woff2')}
@@ -126,7 +126,7 @@ s();addEventListener('resize',s,{passive:true});addEventListener('orientationcha
 addEventListener('load',s);document.addEventListener('DOMContentLoaded',s);
 if(window.visualViewport){visualViewport.addEventListener('resize',s);visualViewport.addEventListener('scroll',s);}})();
 </script>
-<meta name="theme-color" content="#22350F"><link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=56"><style id="hdr14">
+<meta name="theme-color" content="#22350F"><link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=57"><style id="hdr14">
   /* header: cream 62px bar, the wordmark in a rounded outlined pill on the right, icons on the left */
   body.home .htb{height:62px;background:#F2EBD7;display:flex;align-items:center;justify-content:space-between;
     padding:0 13px;box-shadow:none;border-bottom:0}
@@ -275,13 +275,15 @@ a.pf .ini{font-size:12.5px;font-weight:900;color:#2A1B08;line-height:1;font-fami
 body.home{background:var(--cream)}
 /* --- dark header, all pages --- */
 .htb,body.home .htb{height:68px;display:flex;direction:rtl;align-items:center;justify-content:space-between;
-  padding:0 13px;background:linear-gradient(100deg,#343941 0%,#2b3037 48%,#3d362c 100%);
+  padding:0 7px 0 14px;background:linear-gradient(100deg,#343941 0%,#2b3037 48%,#3d362c 100%);
   border-bottom:1px solid rgba(243,192,74,.16);box-shadow:none;position:relative;z-index:6}
-.htb .wm{display:flex;align-items:center;gap:9px;white-space:nowrap}
-.htb .wmT{display:flex;flex-direction:column;align-items:flex-end;line-height:1}
-.htb .wtx{font-size:20px;font-weight:800;color:#EFE3C8;letter-spacing:0;word-spacing:0}
-.htb .wsub{font-size:9.5px;font-weight:600;color:#9CA3AB;direction:ltr;letter-spacing:.15px;margin-top:6px}
-.htb .hex{width:38px;height:38px;flex:none;display:block}
+.htb .wm{display:flex;align-items:center;gap:8px;white-space:nowrap}
+.htb .wmT{display:flex;flex-direction:column;align-items:flex-start;line-height:1;width:110px;flex:none}
+.htb .wtx{font-size:22px;font-weight:800;color:#EFE3C8;letter-spacing:0;word-spacing:0;
+  transform:scaleX(.72);transform-origin:right center;white-space:nowrap}
+.htb .wsub{font-size:9.5px;font-weight:600;color:#9CA3AB;direction:ltr;letter-spacing:-.35px;margin-top:5px;
+  transform:scaleX(.72);transform-origin:right center;white-space:nowrap}
+.htb .hex{width:44px;height:44px;flex:none;display:block}
 .htb .end{display:flex;align-items:center;gap:10px;margin-inline-start:0}
 .htb .end .ico{width:36px;height:36px;padding:8.5px;box-sizing:border-box;border-radius:50%;
   background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.20);
@@ -317,14 +319,14 @@ body.home .hero .ps{margin:11px 0 0;font-size:12.5px;line-height:1.65;color:#E9E
   text-shadow:0 1px 8px rgba(0,0,0,.5)}
 body.home .hero .cta{margin:17px 0 4px;display:flex;justify-content:center}
 body.home .hero .cta .btn{position:relative;display:flex;align-items:center;justify-content:center;
-  width:auto;padding:10px 46px 12px 42px;border-radius:999px;border:0;
+  width:auto;height:auto;padding:6px 33px 7px 29px;border-radius:999px;border:0;
   background:linear-gradient(180deg,#F9C05C 0%,#ED8F2C 100%);color:#2A1B08;
   box-shadow:0 12px 26px rgba(237,143,44,.26),inset 0 1px 0 rgba(255,255,255,.45)}
-body.home .hero .cta .btx{display:flex;flex-direction:column;align-items:center;line-height:1}
-body.home .hero .cta .bt{font-size:16px;font-weight:900}
-body.home .hero .cta .bs{font-size:10.5px;font-weight:700;opacity:.82;margin-top:5px}
-body.home .hero .cta .chev{position:absolute;left:14px;top:50%;transform:translateY(-50%);
-  width:17px;height:17px;stroke:#2A1B08;fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+body.home .hero .cta .btx{display:flex;flex-direction:column;align-items:center;line-height:1.2}
+body.home .hero .cta .bt{font-size:13.5px;font-weight:900}
+body.home .hero .cta .bs{font-size:9px;font-weight:700;opacity:.82;margin-top:3px}
+body.home .hero .cta .chev{position:absolute;left:10px;top:50%;transform:translateY(-50%);
+  width:15px;height:15px;stroke:#2A1B08;fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
 /* the photograph */
 body.home .hero .phw{position:relative;z-index:1;margin-top:-14px;line-height:0;container-type:inline-size}
 body.home .hero .ph{display:block;width:100%;height:auto;max-width:none;margin:0;position:static;
@@ -385,15 +387,15 @@ body.home .htb .end .sp .ico circle,body.home .htb .end .sp .ico path,body.home 
 
 <div class="pwrap app">
 <div class="pwrap">
-<header class="htb"><div class="wm"><svg class="hex" viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="#D9A03C" stroke-width="1.9" stroke-linejoin="round"><polygon points="43.00,32.00 37.50,41.53 26.50,41.53 21.00,32.00 26.50,22.47 37.50,22.47"/><polygon points="59.50,41.53 54.00,51.05 43.00,51.05 37.50,41.53 43.00,32.00 54.00,32.00"/><polygon points="43.00,51.05 37.50,60.58 26.50,60.58 21.00,51.05 26.50,41.53 37.50,41.53"/><polygon points="26.50,41.53 21.00,51.05 10.00,51.05 4.50,41.53 10.00,32.00 21.00,32.00"/><polygon points="26.50,22.47 21.00,32.00 10.00,32.00 4.50,22.47 10.00,12.95 21.00,12.95"/><polygon points="43.00,12.95 37.50,22.47 26.50,22.47 21.00,12.95 26.50,3.42 37.50,3.42"/><polygon points="59.50,22.47 54.00,32.00 43.00,32.00 37.50,22.47 43.00,12.95 54.00,12.95"/></g><g fill="#E8AE4A"><path d="M32 21.6 45 27 32 32.4 19 27Z"/><path d="M25.6 29.2v4.9c0 2.3 12.8 2.3 12.8 0v-4.9l-6.4 2.8z"/></g><path d="M45 27v6.4" stroke="#E8AE4A" stroke-width="1.6" fill="none"/><circle cx="45" cy="34.6" r="1.6" fill="#E8AE4A"/></svg><span class="wmT"><span class="wtx">منصة الشهد</span><span class="wsub">Al-Shahd Educational Platform</span></span></div><div class="end"><span class="sp"><svg class="ico" viewBox="0 0 24 24"><path d="M12 3.5l1.9 4.9 4.9 1.9-4.9 1.9L12 17.1l-1.9-4.9L5.2 10.3l4.9-1.9z"/><path d="M18.5 16.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg></span><span class="sp"><svg class="ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.4"/><path d="M20 20l-4.4-4.4"/></svg></span><a class="pf" href="signup.html?v=56" aria-label="سجّل بياناتك"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="8.4" r="3.7"/><path d="M4.8 20c.7-3.7 3.7-5.7 7.2-5.7s6.5 2 7.2 5.7"/></svg></a></div></header>
+<header class="htb"><div class="wm"><svg class="hex" viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="#D9A03C" stroke-width="1.9" stroke-linejoin="round"><polygon points="43.00,32.00 37.50,41.53 26.50,41.53 21.00,32.00 26.50,22.47 37.50,22.47"/><polygon points="59.50,41.53 54.00,51.05 43.00,51.05 37.50,41.53 43.00,32.00 54.00,32.00"/><polygon points="43.00,51.05 37.50,60.58 26.50,60.58 21.00,51.05 26.50,41.53 37.50,41.53"/><polygon points="26.50,41.53 21.00,51.05 10.00,51.05 4.50,41.53 10.00,32.00 21.00,32.00"/><polygon points="26.50,22.47 21.00,32.00 10.00,32.00 4.50,22.47 10.00,12.95 21.00,12.95"/><polygon points="43.00,12.95 37.50,22.47 26.50,22.47 21.00,12.95 26.50,3.42 37.50,3.42"/><polygon points="59.50,22.47 54.00,32.00 43.00,32.00 37.50,22.47 43.00,12.95 54.00,12.95"/></g><g fill="#E8AE4A"><path d="M32 21.6 45 27 32 32.4 19 27Z"/><path d="M25.6 29.2v4.9c0 2.3 12.8 2.3 12.8 0v-4.9l-6.4 2.8z"/></g><path d="M45 27v6.4" stroke="#E8AE4A" stroke-width="1.6" fill="none"/><circle cx="45" cy="34.6" r="1.6" fill="#E8AE4A"/></svg><span class="wmT"><span class="wtx">منصة الشهد</span><span class="wsub">Al-Shahd Educational Platform</span></span></div><div class="end"><span class="sp"><svg class="ico" viewBox="0 0 24 24"><path d="M12 3.5l1.9 4.9 4.9 1.9-4.9 1.9L12 17.1l-1.9-4.9L5.2 10.3l4.9-1.9z"/><path d="M18.5 16.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg></span><span class="sp"><svg class="ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.4"/><path d="M20 20l-4.4-4.4"/></svg></span><a class="pf" href="signup.html?v=57" aria-label="سجّل بياناتك"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="8.4" r="3.7"/><path d="M4.8 20c.7-3.7 3.7-5.7 7.2-5.7s6.5 2 7.2 5.7"/></svg></a></div></header>
 
-<section class="hero"><div class="in"><div class="nm"><svg class="spk" viewBox="0 0 24 24"><path d="M12 3.5l1.9 4.9 4.9 1.9-4.9 1.9L12 17.1l-1.9-4.9L5.2 10.3l4.9-1.9z"/></svg><span>أستاذ عصام جاد</span></div><h1><span class="g">رحلتك تبدأ مع عصام جاد</span><span class="w">خد <em>أول خطوة..</em> وأنت واثق</span></h1><p class="ps">تجربة تعليمية متكاملة.. كل تفصيلة فيها معمولة عشانك</p><div class="cta"><a class="btn" href="signup.html?v=56"><span class="btx"><span class="bt">سجل وخد أول خطوة</span><span class="bs">ابدأ الآن مجاناً</span></span><svg class="chev" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></a></div></div><div class="phw"><img class="ph" src="hero-library.jpg?v=56" alt=""></div></section>
+<section class="hero"><div class="in"><div class="nm"><svg class="spk" viewBox="0 0 24 24"><path d="M12 3.5l1.9 4.9 4.9 1.9-4.9 1.9L12 17.1l-1.9-4.9L5.2 10.3l4.9-1.9z"/></svg><span>أستاذ عصام جاد</span></div><h1><span class="g">رحلتك تبدأ مع عصام جاد</span><span class="w">خد <em>أول خطوة..</em> وأنت واثق</span></h1><p class="ps">تجربة تعليمية متكاملة.. كل تفصيلة فيها معمولة عشانك</p><div class="cta"><a class="btn" href="signup.html?v=57"><span class="btx"><span class="bt">سجل وخد أول خطوة</span><span class="bs">ابدأ الآن مجاناً</span></span><svg class="chev" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></a></div></div><div class="phw"><img class="ph" src="hero-library.jpg?v=57" alt=""></div></section>
 
 <div class="below">
 
   <section class="sec" id="level">
     <div class="rv" style="--i:0"><div class="sway">
-      <a class="level" id="levelCard" href="lesson.html?v=56">
+      <a class="level" id="levelCard" href="lesson.html?v=57">
         <span class="pl"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
         <span>
           <b id="levelGrade">مستواك: مبتدئ</b>
@@ -446,7 +448,7 @@ body.home .htb .end .sp .ico circle,body.home .htb .end .sp .ico path,body.home 
 
     <div class="pcards">
       <div class="rv" style="--i:1"><div class="sway">
-        <a class="pcard" href="lesson.html?v=56">
+        <a class="pcard" href="lesson.html?v=57">
           <span class="bdg" style="background:#F43F5E">01</span>
           <span class="tx"><b>كورس النسب والتناسب</b><span>كورس · القدرات</span></span>
           <span class="ch">‹</span>
@@ -456,7 +458,7 @@ body.home .htb .end .sp .ico circle,body.home .htb .end .sp .ico path,body.home 
       <div class="chev"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></div>
 
       <div class="rv" style="--i:2"><div class="sway">
-        <a class="pcard" href="lesson.html?v=56">
+        <a class="pcard" href="lesson.html?v=57">
           <span class="bdg" style="background:#EF9636">02</span>
           <span class="tx"><b>كورس الكسور المتكافئة</b><span>كورس · الرياضيات</span></span>
           <span class="ch">‹</span>
@@ -466,7 +468,7 @@ body.home .htb .end .sp .ico circle,body.home .htb .end .sp .ico path,body.home 
       <div class="chev"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></div>
 
       <div class="rv" style="--i:3"><div class="sway">
-        <a class="pcard" href="lesson.html?v=56">
+        <a class="pcard" href="lesson.html?v=57">
           <span class="bdg" style="background:#4C6C2A">03</span>
           <span class="tx"><b>كورس الموهبة والذكاء</b><span>كورس · موهبة</span></span>
           <span class="ch">‹</span>
@@ -474,7 +476,7 @@ body.home .htb .end .sp .ico circle,body.home .htb .end .sp .ico path,body.home 
       </div></div>
     </div>
 
-    <div class="rv" style="--i:4"><a class="more" href="courses.html?v=56">شوف كل الكورسات</a></div>
+    <div class="rv" style="--i:4"><a class="more" href="courses.html?v=57">شوف كل الكورسات</a></div>
   </section>
 
   <section class="sec" id="grades">
@@ -521,11 +523,11 @@ body.home .htb .end .sp .ico circle,body.home .htb .end .sp .ico path,body.home 
     </div>
     <div class="rv" style="--i:1"><div class="sway">
       <div class="tch">
-        <span class="ph"><img src="assets/desk-full.jpg?v=56" alt=""></span>
+        <span class="ph"><img src="assets/desk-full.jpg?v=57" alt=""></span>
         <span class="tx">
           <b>أستاذ عصام جاد</b>
           <p>معلم محترف أول رياضيات معتمد من البورد البريطاني واتحاد المعلمين العرب مدرب معتمد في الأكاديمية</p>
-          <a class="lk" href="about.html?v=56">اعرف أكتر ‹</a>
+          <a class="lk" href="about.html?v=57">اعرف أكتر ‹</a>
         </span>
       </div>
     </div></div>
@@ -549,10 +551,10 @@ body.home .htb .end .sp .ico circle,body.home .htb .end .sp .ico path,body.home 
 <nav class="tabs">
   <div class="inner">
     <span class="tpill" id="tpill"></span>
-    <a href="index.html?v=56" class="on"><svg viewBox="0 0 24 24"><path d="M4 10.5L12 4l8 6.5V20H4z"/></svg><span>الرئيسية</span></a>
-    <a href="courses.html?v=56"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="6" height="15" rx="1"/><rect x="14" y="5" width="6" height="15" rx="1"/></svg><span>المكتبة</span></a>
-    <a href="exam.html?v=56"><svg viewBox="0 0 24 24"><rect x="4.5" y="4" width="15" height="16" rx="2"/><path d="M8.5 9.5h7M8.5 14h4"/></svg><span>الاختبارات</span></a>
-    <a href="result.html?v=56"><svg viewBox="0 0 24 24"><path d="M5 18V9M12 18V5M19 18v-6"/></svg><span>تقدّمي</span></a>
+    <a href="index.html?v=57" class="on"><svg viewBox="0 0 24 24"><path d="M4 10.5L12 4l8 6.5V20H4z"/></svg><span>الرئيسية</span></a>
+    <a href="courses.html?v=57"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="6" height="15" rx="1"/><rect x="14" y="5" width="6" height="15" rx="1"/></svg><span>المكتبة</span></a>
+    <a href="exam.html?v=57"><svg viewBox="0 0 24 24"><rect x="4.5" y="4" width="15" height="16" rx="2"/><path d="M8.5 9.5h7M8.5 14h4"/></svg><span>الاختبارات</span></a>
+    <a href="result.html?v=57"><svg viewBox="0 0 24 24"><path d="M5 18V9M12 18V5M19 18v-6"/></svg><span>تقدّمي</span></a>
   </div>
 </nav>
 <script>
@@ -694,7 +696,7 @@ body.home .htb .end .sp .ico circle,body.home .htb .end .sp .ico path,body.home 
      that the level-card script above sets from the saved record. */
 })();
 </script>
-<script src="assets/site.js?v=56" defer></script>
+<script src="assets/site.js?v=57" defer></script>
 <script>
 /* the level card speaks for the student who registered on this device */
 (function () {
@@ -723,5 +725,5 @@ body.home .htb .end .sp .ico circle,body.home .htb .end .sp .ico path,body.home 
   }
 })();
 </script>
-<script src="assets/avatar.js?v=56" defer></script>
+<script src="assets/avatar.js?v=57" defer></script>
 </body></html>
