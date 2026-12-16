@@ -516,10 +516,10 @@
 <style id="fold">
   /* home hero: one full-bleed dark photograph, copy over the dark upper part, cream curve at the foot */
   body.home .htb{position:relative;z-index:6}
-  body.home .hero{position:relative;overflow:hidden;border-radius:0;padding:0;min-height:0;background:#0A110E;
+  body.home .hero{position:relative;overflow:hidden;border-radius:0;padding:0;min-height:0;background:#0b0f0d;
     height:calc(var(--vh,100svh) - var(--tabh,70px) - var(--hdh,62px))}
-  body.home .hero .ph{position:absolute;top:0;right:0;bottom:0;left:0;width:100%;height:100%;
-    object-fit:cover;object-position:50% 50%;z-index:0}
+  body.home .hero .ph{position:absolute;top:0;right:0;bottom:0;left:0;display:block;width:100%;height:100%;
+    max-width:none;margin:0;object-fit:cover;object-position:50% 50%;z-index:0}
   body.home .hero .scrim{position:absolute;top:0;right:0;bottom:0;left:0;z-index:1;background:transparent}
   body.home .hero .in{position:relative;z-index:3;padding:12px 22px 0;text-align:center}
   body.home .hero .nm{font-size:17.5px;line-height:normal;font-weight:700;color:#F3C04A;letter-spacing:.2px;
@@ -611,7 +611,7 @@ if(window.visualViewport){visualViewport.addEventListener('resize',s);visualView
   </div>
 
 <section class="hero">
-  <img class="ph" src="hero-bg7.jpg" alt="">
+  <img class="ph" src="hero-final2.jpg?v=19" alt="">
   <div class="scrim"></div>
   <div class="in">
     <div class="nm">أستاذ عصام جاد</div>
