@@ -161,7 +161,7 @@ a.pf .ini{font-size:12.5px;font-weight:900;color:#2A1B08;line-height:1;font-fami
   order.forEach(function (c) {
     var s = by[c], pct = Math.round(s.ok / s.n * 100), all = s.ok === s.n;
     html += '<div class="sk"><div class="skh"><span>' + c + '</span><span class="v">' +
-      n(s.ok) + ' / ' + n(s.n) + '</span></div>' +
+      n(s.ok) + ' من ' + n(s.n) + '</span></div>' +
       '<div class="bar"><i class="' + (all ? '' : 'warn') + '" style="width:' + pct + '%"></i></div>' +
       '<div class="skt ' + (all ? '' : 'warn') + '">' +
       (all ? 'تمام، كل أسئلة المهارة صح' : 'فيها أسئلة محتاجة مراجعة') + '</div></div>';
