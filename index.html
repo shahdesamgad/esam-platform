@@ -590,7 +590,7 @@ if(window.visualViewport){visualViewport.addEventListener('resize',s);visualView
     var r=ph.getBoundingClientRect(), nw=ph.naturalWidth, nh=ph.naturalHeight;
     var k=Math.max(r.width/nw, r.height/nh), dw=nw*k, dh=nh*k;
     var ox=(r.width-dw)*0.5, oy=(r.height-dh)*0.5;
-    var bx=ox+dw*0.4513, by=oy+dh*0.7041, bw=dw*0.35;
+    var bx=ox+dw*0.478, by=oy+dh*0.795, bw=dw*0.30;
     el.style.setProperty('--tx',(r.left+bx-window.innerWidth/2)+'px');
     el.style.setProperty('--ty',(r.top+by-window.innerHeight/2)+'px');
     el.style.setProperty('--is',String(bw/200));
