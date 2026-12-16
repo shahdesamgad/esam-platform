@@ -93,7 +93,7 @@
   /* home hero: one full-bleed dark photograph, copy over the dark upper part, cream curve at the foot */
   body.home .htb{position:relative;z-index:6}
   body.home .hero{position:relative;overflow:hidden;border-radius:0;padding:0;min-height:0;background:#0b0f0d;
-    height:calc(var(--vh,100svh) - var(--tabh,70px) - var(--hdh,62px))}
+    height:calc(var(--vh,100svh) - var(--tabh,70px) - var(--hdh,62px) + var(--heroExtra,0px))}
   body.home .hero .ph{position:absolute;top:0;right:0;bottom:0;left:0;display:block;width:100%;height:100%;
     max-width:none;margin:0;object-fit:cover;object-position:50% 50%;z-index:0}
   body.home .hero .scrim{position:absolute;top:0;right:0;bottom:0;left:0;z-index:1;background:transparent}
@@ -108,7 +108,7 @@
   body.home .hero .cta .btn{display:inline-flex;align-items:center;justify-content:center;
     width:146px;height:34px;border-radius:6px;background:#F0A030;color:#fff;font-size:12.5px;font-weight:800;
     border:0;box-shadow:0 8px 22px rgba(0,0,0,.45);white-space:nowrap;padding:0}
-  body.home .hero .peek{position:absolute;left:0;right:0;bottom:-1px;height:20px;background:#F2EBD7;
+  body.home .hero .peek{position:absolute;left:0;right:0;bottom:-1px;height:var(--peekH,20px);background:#F2EBD7;
     border-radius:20px 20px 0 0;z-index:4;box-shadow:0 -10px 24px rgba(10,17,14,.28)}
 </style>
 <script>
@@ -346,11 +346,11 @@ body{
 
   <section class="sec" id="level">
     <div class="rv" style="--i:0"><div class="sway">
-      <a class="level" href="lesson.html">
+      <a class="level" id="levelCard" href="lesson.html">
         <span class="pl"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
         <span>
-          <b>مستواك: مبتدئ</b>
-          <span>أول درس مستنيك، ابدأ من هنا</span>
+          <b id="levelGrade">مستواك: مبتدئ</b>
+          <span id="levelNext">أول درس مستنيك، ابدأ من هنا</span>
         </span>
         <span class="arw">‹</span>
       </a>
@@ -580,4 +580,25 @@ body{
   refreshLinks();
 })();
 </script>
-<script src="assets/site.js" defer></script></body></html>
+<script src="assets/site.js" defer></script>
+<script>
+/* the level card speaks for the student who registered on this device */
+(function () {
+  var card = document.getElementById('levelCard'),
+      g = document.getElementById('levelGrade'),
+      nx = document.getElementById('levelNext');
+  if (!card || !g || !nx) return;
+  var st = null;
+  try { st = JSON.parse(localStorage.getItem('esam_student') || 'null'); } catch (e) {}
+  if (st && st.grade) {
+    g.textContent = 'مستواك: ' + st.grade;
+    nx.textContent = 'أول درس مستنيك: كورس النسب والتناسب';
+    card.setAttribute('href', 'lesson.html');
+  } else {
+    g.textContent = 'لسه مسجلتش';
+    nx.textContent = 'سجّل الأول وخد أول درس';
+    card.setAttribute('href', 'signup.html');
+  }
+})();
+</script>
+</body></html>
