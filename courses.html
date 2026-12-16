@@ -49,13 +49,12 @@ body{background:var(--cream);color:var(--ink);font-family:'Cairo',system-ui,-app
 .num{unicode-bidi:isolate;direction:ltr;display:inline-block;font-weight:900}
 
 /* tab bar */
-.tabs{position:fixed;inset-inline:0;bottom:0;z-index:9;height:70px;max-width:480px;margin-inline:auto;background:#2b3037;backdrop-filter:blur(12px);border-top:1px solid rgba(76,108,42,.14)}
+.tabs{position:fixed;inset-inline:0;bottom:0;z-index:9;height:70px;max-width:480px;margin-inline:auto;background:rgba(255,249,238,.94);backdrop-filter:blur(12px);border-top:1px solid rgba(76,108,42,.14)}
 .tabs .inner{width:100%;max-width:480px;margin:0 auto;height:100%;display:flex;align-items:center;position:relative}
-.tabs .pill{position:absolute;left:0;top:10px;height:48px;border-radius:16px;background:transparent;transition:transform .45s cubic-bezier(.3,.85,.2,1),width .45s cubic-bezier(.3,.85,.2,1)}
-.tabs a{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;height:100%;text-decoration:none;color:#fff;font-size:11px;font-weight:800;position:relative;z-index:1}
+.tabs .pill{position:absolute;left:0;top:10px;height:48px;border-radius:16px;background:rgba(76,108,42,.13);transition:transform .45s cubic-bezier(.3,.85,.2,1),width .45s cubic-bezier(.3,.85,.2,1)}
+.tabs a{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;height:100%;text-decoration:none;color:#8B8776;font-size:11px;font-weight:800;position:relative;z-index:1}
 .tabs a svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
-.tabs a.on{color:#F3C04A}
-@media (hover:hover) and (pointer:fine){.tabs a:hover{color:#F3C04A}}
+.tabs a.on{color:var(--olive)}
 .tabs a.bump svg{animation:bump .5s ease}
 @keyframes bump{0%{transform:translateY(0) scale(1)}40%{transform:translateY(-5px) scale(1.14)}100%{transform:translateY(0) scale(1)}}
 
