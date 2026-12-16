@@ -22,6 +22,7 @@
   }
   function coursesHref(subject) {
     var q = [];
+    if (window.__SV) q.push('v=' + window.__SV);
     if (selectedStage()) q.push('stage=' + encodeURIComponent(selectedStage()));
     if (selectedYear()) q.push('year=' + encodeURIComponent(selectedYear()));
     if (subject) q.push('subject=' + encodeURIComponent(subject));
@@ -329,8 +330,22 @@
       }).then(function (res) {
         suBusy2 = false;
         if (res.ok) {
-          try { localStorage.setItem('esam_student', JSON.stringify({ grade: suGrade, name: nm })); } catch (err) {}
+          try { localStorage.setItem('esam_student', JSON.stringify({ grade: suGrade, name: nm, phone: stage.phone })); } catch (err) {}
           try { sessionStorage.removeItem(SU_STAGE_KEY); } catch (err) {}
+          /* a short welcome that greets the student by the name they just typed.
+             it only ever runs on a real successful save. */
+          var welc = document.getElementById('welc');
+          if (welc) {
+            var wn = document.getElementById('welcName');
+            if (wn) wn.textContent = nm;
+            var frm = document.querySelector('section.form');
+            if (frm) frm.style.display = 'none';
+            var step = document.querySelector('.shero .step');
+            if (step) step.style.display = 'none';
+            welc.classList.add('on');
+            try { window.scrollTo(0, 0); } catch (err) {}
+            return;
+          }
           window.location.href = done;
           return;
         }
