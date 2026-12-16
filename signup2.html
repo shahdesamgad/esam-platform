@@ -338,6 +338,8 @@
   .fld .box.err{border-color:var(--orange);box-shadow:0 0 0 3px rgba(239,150,54,.16)}
   .fld .errhint{display:none}
   .fld .box.err + .errhint{display:block}
+.saveerr{display:none;margin:10px 2px 0;text-align:center;font-size:12.5px;font-weight:800;color:var(--coral)}
+  .saveerr.on{display:block}
 </style>
 <style id="barflip">
   .htb{background:#F2EBD7;box-shadow:0 1px 0 rgba(43,42,34,.12)}
@@ -379,7 +381,8 @@
   </div>
 
   <div class="go"><a id="create" href="index.html">إنشاء الحساب <svg class="ico" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a></div>
-  <div class="alt">تقدر تغيّر الصف بعدين من <a href="result.html">تقدّمي</a></div>
+  <p class="saveerr" id="saveErr" role="alert">مش قادرين نحفظ بياناتك دلوقتي. اتأكد من النت وجرّب تاني.</p>
+  <div class="alt">الصف بيتحفظ مع بياناتك</div>
 </section>
 
 <footer class="ft"><div class="ct"><a class="ci" href="https://wa.me/966567146937"><svg class="ico" viewBox="0 0 24 24"><path d="M3.5 20.5l1.3-3.8A8.6 8.6 0 1 1 8 20.1z"/><path d="M8.6 8.9c.3-.6.6-.6.9-.6h.6l.9 2-.7.7c.5 1 1.4 1.9 2.4 2.4l.7-.7 2 .9v.6c0 .3 0 .6-.6.9-.6.3-1.5.4-2.4.1a8 8 0 0 1-4.3-4.3c-.3-.9-.2-1.8.1-2.4z"/></svg><span class="tx" dir="ltr">+966 56 714 6937</span></a><a class="ci" href="https://www.facebook.com/share/1ZXzfbTaTt/?mibextid=wwXIfr"><svg class="ico" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="5"/><path d="M12.2 17.6V10.7a1.7 1.7 0 0 1 1.7-1.7h1.1"/><path d="M10.2 12.4h4.4"/></svg><span class="tx">فيسبوك</span></a></div><div class="cp">منصة الشهد التعليمية · كل الحقوق محفوظة</div></footer>

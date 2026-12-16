@@ -177,5 +177,22 @@ body{background:var(--cream);color:var(--ink);font-family:'Cairo',system-ui,-app
   window.addEventListener('resize', function(){ movePill(document.querySelector('[data-tab].on')); });
 })();
 </script>
+
+<script id="scoreScript">
+/* the score the exam sends here; with no score the page keeps its empty state */
+(function () {
+  var p = new URLSearchParams(location.search);
+  var sc = parseInt(p.get('score'), 10), tot = parseInt(p.get('total'), 10);
+  if (isNaN(sc) || isNaN(tot) || tot <= 0) return;
+  if (sc < 0) sc = 0;
+  if (sc > tot) sc = tot;
+  var card = document.querySelector('.ecard');
+  if (!card) return;
+  var b = card.querySelector('b'), par = card.querySelector('p'), cta = card.querySelector('.btn');
+  if (b) b.innerHTML = 'درجتك <span class="num">' + sc + '</span> من <span class="num">' + tot + '</span>';
+  if (par) par.textContent = 'خلّصت الاختبار. تقدر تعيده في أي وقت عشان تحسّن درجتك.';
+  if (cta && cta.childNodes.length) cta.childNodes[0].nodeValue = 'أعد الاختبار ';
+})();
+</script>
 </body>
 </html>
