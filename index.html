@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<script>window.__SV='39';(function(){try{var ok=function(t){var v=(t||'').trim();if(v&&v!==window.__SV){var u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.toString());}};if(window.fetch){fetch('version.json?cb='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(ok).catch(function(){});}}catch(e){}})();</script>
+<script>window.__SV='40';(function(){try{var ok=function(t){var v=(t||'').trim();if(v&&v!==window.__SV){var u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.toString());}};if(window.fetch){fetch('version.json?cb='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(ok).catch(function(){});}}catch(e){}})();</script>
 <title>منصة الشهد التعليمية</title>
 <style>
 @font-face{font-family:'Cairo';font-style:normal;font-weight:200 1000;font-display:swap;src:url(fonts/cairo-ar.woff2) format('woff2')}
@@ -96,8 +96,12 @@
   body.home .hero{position:relative;overflow:hidden;border-radius:0;padding:0;min-height:0;background:#0b0f0d;
     height:calc(var(--vh,100svh) - var(--tabh,70px) - var(--hdh,62px) + var(--heroExtra,0px));
     --peekH:44px}
+  /* the photograph with its own outer rim cropped away, so at every height the
+     left and right edges of the screen are the photograph's own interior pixels.
+     anchored to the top: on a shorter screen the loss comes from the bottom,
+     never from his face. */
   body.home .hero .ph{position:absolute;top:0;right:0;bottom:0;left:0;display:block;width:100%;height:100%;
-    max-width:none;margin:0;object-fit:cover;object-position:50% 50%;z-index:0}
+    max-width:none;margin:0;object-fit:cover;object-position:50% 0%;z-index:0}
   body.home .hero .scrim{position:absolute;top:0;right:0;bottom:0;left:0;z-index:1;background:transparent}
   body.home .hero .in{position:relative;z-index:3;padding:12px 22px 0;text-align:center}
   body.home .hero .nm{font-size:21px;line-height:normal;font-weight:700;color:#F3C04A;letter-spacing:.2px;
@@ -111,7 +115,8 @@
     width:146px;height:34px;border-radius:6px;background:#F0A030;color:#fff;font-size:12.5px;font-weight:800;
     border:0;box-shadow:0 8px 22px rgba(0,0,0,.45);white-space:nowrap;padding:0}
   body.home .hero .peek{position:absolute;left:0;right:0;bottom:-1px;height:var(--peekH,20px);background:#F2EBD7;
-    border-radius:20px 20px 0 0;z-index:4;box-shadow:0 -10px 24px rgba(10,17,14,.28)}
+    border-radius:20px 20px 0 0;z-index:4;
+    box-shadow:0 -2px 2px rgba(10,17,14,.16),0 -10px 26px rgba(10,17,14,.34),0 -22px 46px rgba(10,17,14,.22)}
 </style>
 <script>
 /* --vh / --tabh / --hdh: the sizes that are actually on screen right now (iOS and Telegram chrome shrink them) */
@@ -124,7 +129,7 @@ s();addEventListener('resize',s,{passive:true});addEventListener('orientationcha
 addEventListener('load',s);document.addEventListener('DOMContentLoaded',s);
 if(window.visualViewport){visualViewport.addEventListener('resize',s);visualViewport.addEventListener('scroll',s);}})();
 </script>
-<meta name="theme-color" content="#22350F"><link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=39"><style id="hdr14">
+<meta name="theme-color" content="#22350F"><link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=40"><style id="hdr14">
   /* header: cream 62px bar, the wordmark in a rounded outlined pill on the right, icons on the left */
   body.home .htb{height:62px;background:#F2EBD7;display:flex;align-items:center;justify-content:space-between;
     padding:0 13px;box-shadow:none;border-bottom:0}
@@ -323,17 +328,17 @@ a.pf .ini{font-size:12.5px;font-weight:900;color:#2A1B08;line-height:1;font-fami
 <div class="pwrap">
 <div class="htb">
     <div class="wm"><span class="bx"><span class="tx">منصة الشهد</span></span></div>
-    <div class="end"><span class="sp"><svg class="ico" viewBox="0 0 24 24"><path d="M12 3.5l1.9 4.9 4.9 1.9-4.9 1.9L12 17.1l-1.9-4.9L5.2 10.3l4.9-1.9z"/><path d="M18.5 16.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg></span><svg class="ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.4"/><path d="M20 20l-4.4-4.4"/></svg><a class="pf" href="signup.html?v=39" aria-label="سجّل بياناتك"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="8.4" r="3.7"/><path d="M4.8 20c.7-3.7 3.7-5.7 7.2-5.7s6.5 2 7.2 5.7"/></svg></a></div>
+    <div class="end"><span class="sp"><svg class="ico" viewBox="0 0 24 24"><path d="M12 3.5l1.9 4.9 4.9 1.9-4.9 1.9L12 17.1l-1.9-4.9L5.2 10.3l4.9-1.9z"/><path d="M18.5 16.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg></span><svg class="ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.4"/><path d="M20 20l-4.4-4.4"/></svg><a class="pf" href="signup.html?v=40" aria-label="سجّل بياناتك"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="8.4" r="3.7"/><path d="M4.8 20c.7-3.7 3.7-5.7 7.2-5.7s6.5 2 7.2 5.7"/></svg></a></div>
   </div>
 
 <section class="hero">
-  <img class="ph" src="hero-final13b.jpg?v=27" alt="">
+  <img class="ph" src="hero-final13b-crop.jpg?v=40" alt="">
   <div class="scrim"></div>
   <div class="in">
     <div class="nm">أستاذ عصام جاد</div>
     <h1>رحلتك تبدأ مع عصام جاد<br>خد أول خطوة.. وأنت واثق</h1>
     <p class="ps">تجربة تعليمية متكاملة.. كل تفصيلة فيها معمولة عشانك</p>
-    <div class="cta"><a class="btn" href="signup.html?v=39">سجل وخد أول خطوة</a></div>
+    <div class="cta"><a class="btn" href="signup.html?v=40">سجل وخد أول خطوة</a></div>
   </div>
   <div class="peek"></div>
 </section>
@@ -363,7 +368,7 @@ a.pf .ini{font-size:12.5px;font-weight:900;color:#2A1B08;line-height:1;font-fami
 
   <section class="sec" id="level">
     <div class="rv" style="--i:0"><div class="sway">
-      <a class="level" id="levelCard" href="lesson.html?v=39">
+      <a class="level" id="levelCard" href="lesson.html?v=40">
         <span class="pl"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
         <span>
           <b id="levelGrade">مستواك: مبتدئ</b>
@@ -400,9 +405,9 @@ a.pf .ini{font-size:12.5px;font-weight:900;color:#2A1B08;line-height:1;font-fami
     </div>
     <div class="rv" style="--i:1"><div class="sway">
       <div class="subs">
-        <a class="scard" href="courses.html?subject=الرياضيات&v=39" style="background:#FFEFF2"><div class="bd" style="background:#F43F5E">∑</div><b>الرياضيات</b></a>
-        <a class="scard" href="courses.html?subject=القدرات&v=39" style="background:#FFF4E2"><div class="bd" style="background:#EF9636">◆</div><b>القدرات</b></a>
-        <a class="scard" href="courses.html?subject=موهبة&v=39" style="background:#EDF3E2"><div class="bd" style="background:#4C6C2A">★</div><b>موهبة</b></a>
+        <a class="scard" href="courses.html?subject=الرياضيات&v=40" style="background:#FFEFF2"><div class="bd" style="background:#F43F5E">∑</div><b>الرياضيات</b></a>
+        <a class="scard" href="courses.html?subject=القدرات&v=40" style="background:#FFF4E2"><div class="bd" style="background:#EF9636">◆</div><b>القدرات</b></a>
+        <a class="scard" href="courses.html?subject=موهبة&v=40" style="background:#EDF3E2"><div class="bd" style="background:#4C6C2A">★</div><b>موهبة</b></a>
       </div>
     </div></div>
   </section>
@@ -416,7 +421,7 @@ a.pf .ini{font-size:12.5px;font-weight:900;color:#2A1B08;line-height:1;font-fami
 
     <div class="pcards">
       <div class="rv" style="--i:1"><div class="sway">
-        <a class="pcard" href="lesson.html?v=39">
+        <a class="pcard" href="lesson.html?v=40">
           <span class="bdg" style="background:#F43F5E">01</span>
           <span class="tx"><b>كورس النسب والتناسب</b><span>كورس · القدرات</span></span>
           <span class="ch">‹</span>
@@ -426,7 +431,7 @@ a.pf .ini{font-size:12.5px;font-weight:900;color:#2A1B08;line-height:1;font-fami
       <div class="chev"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></div>
 
       <div class="rv" style="--i:2"><div class="sway">
-        <a class="pcard" href="lesson.html?v=39">
+        <a class="pcard" href="lesson.html?v=40">
           <span class="bdg" style="background:#EF9636">02</span>
           <span class="tx"><b>كورس الكسور المتكافئة</b><span>كورس · الرياضيات</span></span>
           <span class="ch">‹</span>
@@ -436,7 +441,7 @@ a.pf .ini{font-size:12.5px;font-weight:900;color:#2A1B08;line-height:1;font-fami
       <div class="chev"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></div>
 
       <div class="rv" style="--i:3"><div class="sway">
-        <a class="pcard" href="lesson.html?v=39">
+        <a class="pcard" href="lesson.html?v=40">
           <span class="bdg" style="background:#4C6C2A">03</span>
           <span class="tx"><b>كورس الموهبة والذكاء</b><span>كورس · موهبة</span></span>
           <span class="ch">‹</span>
@@ -444,7 +449,7 @@ a.pf .ini{font-size:12.5px;font-weight:900;color:#2A1B08;line-height:1;font-fami
       </div></div>
     </div>
 
-    <div class="rv" style="--i:4"><a class="more" href="courses.html?v=39">شوف كل الكورسات</a></div>
+    <div class="rv" style="--i:4"><a class="more" href="courses.html?v=40">شوف كل الكورسات</a></div>
   </section>
 
   <section class="sec" id="grades">
@@ -455,14 +460,14 @@ a.pf .ini{font-size:12.5px;font-weight:900;color:#2A1B08;line-height:1;font-fami
     </div>
     <div class="gcards">
       <div class="rv" style="--i:1"><div class="sway">
-        <a class="gcard" href="courses.html?stage=الابتدائي&v=39">
+        <a class="gcard" href="courses.html?stage=الابتدائي&v=40">
           <div class="pic" style="background-size:228% auto;background-position:50% 92%;background-image:url(hero-final13b.jpg?v=27)"></div>
           <span class="rib" style="background:#EF9636">الابتدائي</span>
           <div class="cap"><b>الأول · الثاني · الثالث</b></div>
         </a>
       </div></div>
       <div class="rv" style="--i:2"><div class="sway">
-        <a class="gcard" href="courses.html?stage=الإعدادي&v=39">
+        <a class="gcard" href="courses.html?stage=الإعدادي&v=40">
           <div class="blk blk-olive">
             <span class="ic"><svg viewBox="0 0 24 24"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H10v16H5.5A1.5 1.5 0 0 1 4 18.5z"/><path d="M14 4h4.5A1.5 1.5 0 0 1 20 5.5v13a1.5 1.5 0 0 1-1.5 1.5H14z"/></svg></span>
             <svg class="bsq" width="92" height="12" viewBox="0 0 92 12"><path d="M3 8c11-6 21 4 32-1s21 5 32-1 14 2 22-1"/></svg>
@@ -472,7 +477,7 @@ a.pf .ini{font-size:12.5px;font-weight:900;color:#2A1B08;line-height:1;font-fami
         </a>
       </div></div>
       <div class="rv" style="--i:3"><div class="sway">
-        <a class="gcard" href="courses.html?stage=الثانوي&v=39">
+        <a class="gcard" href="courses.html?stage=الثانوي&v=40">
           <div class="blk">
             <span class="ic"><svg viewBox="0 0 24 24"><path d="M2.6 8.7L12 4.3l9.4 4.4L12 13z"/><path d="M6.6 10.7v4.5c0 1.6 2.4 2.9 5.4 2.9s5.4-1.3 5.4-2.9v-4.5"/><path d="M21 9.3v4.3"/></svg></span>
             <svg class="bsq" width="92" height="12" viewBox="0 0 92 12"><path d="M3 8c11-6 21 4 32-1s21 5 32-1 14 2 22-1"/></svg>
@@ -491,11 +496,11 @@ a.pf .ini{font-size:12.5px;font-weight:900;color:#2A1B08;line-height:1;font-fami
     </div>
     <div class="rv" style="--i:1"><div class="sway">
       <div class="tch">
-        <span class="ph"><img src="assets/desk-full.jpg?v=39" alt=""></span>
+        <span class="ph"><img src="assets/desk-full.jpg?v=40" alt=""></span>
         <span class="tx">
           <b>أستاذ عصام جاد</b>
           <p>معلم محترف أول رياضيات معتمد من البورد البريطاني واتحاد المعلمين العرب مدرب معتمد في الأكاديمية</p>
-          <a class="lk" href="about.html?v=39">اعرف أكتر ‹</a>
+          <a class="lk" href="about.html?v=40">اعرف أكتر ‹</a>
         </span>
       </div>
     </div></div>
@@ -519,10 +524,10 @@ a.pf .ini{font-size:12.5px;font-weight:900;color:#2A1B08;line-height:1;font-fami
 <nav class="tabs">
   <div class="inner">
     <span class="tpill" id="tpill"></span>
-    <a href="index.html?v=39" class="on"><svg viewBox="0 0 24 24"><path d="M4 10.5L12 4l8 6.5V20H4z"/></svg><span>الرئيسية</span></a>
-    <a href="courses.html?v=39"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="6" height="15" rx="1"/><rect x="14" y="5" width="6" height="15" rx="1"/></svg><span>المكتبة</span></a>
-    <a href="exam.html?v=39"><svg viewBox="0 0 24 24"><rect x="4.5" y="4" width="15" height="16" rx="2"/><path d="M8.5 9.5h7M8.5 14h4"/></svg><span>الاختبارات</span></a>
-    <a href="result.html?v=39"><svg viewBox="0 0 24 24"><path d="M5 18V9M12 18V5M19 18v-6"/></svg><span>تقدّمي</span></a>
+    <a href="index.html?v=40" class="on"><svg viewBox="0 0 24 24"><path d="M4 10.5L12 4l8 6.5V20H4z"/></svg><span>الرئيسية</span></a>
+    <a href="courses.html?v=40"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="6" height="15" rx="1"/><rect x="14" y="5" width="6" height="15" rx="1"/></svg><span>المكتبة</span></a>
+    <a href="exam.html?v=40"><svg viewBox="0 0 24 24"><rect x="4.5" y="4" width="15" height="16" rx="2"/><path d="M8.5 9.5h7M8.5 14h4"/></svg><span>الاختبارات</span></a>
+    <a href="result.html?v=40"><svg viewBox="0 0 24 24"><path d="M5 18V9M12 18V5M19 18v-6"/></svg><span>تقدّمي</span></a>
   </div>
 </nav>
 <script>
@@ -664,7 +669,7 @@ a.pf .ini{font-size:12.5px;font-weight:900;color:#2A1B08;line-height:1;font-fami
      that the level-card script above sets from the saved record. */
 })();
 </script>
-<script src="assets/site.js?v=39" defer></script>
+<script src="assets/site.js?v=40" defer></script>
 <script>
 /* the level card speaks for the student who registered on this device */
 (function () {
@@ -693,5 +698,5 @@ a.pf .ini{font-size:12.5px;font-weight:900;color:#2A1B08;line-height:1;font-fami
   }
 })();
 </script>
-<script src="assets/avatar.js?v=39" defer></script>
+<script src="assets/avatar.js?v=40" defer></script>
 </body></html>
